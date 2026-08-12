@@ -8,6 +8,7 @@ export interface EventItem {
   title: string;
   subtitle?: string;
   date: string;
+  dateIso: string; // ISO date format YYYY-MM-DD for accurate dynamic sorting & status calculation
   time?: string;
   location: string;
   category: 'Networking' | 'Masterclass' | 'Encuentro' | 'Expo' | 'Taller' | 'Conferencia';
@@ -17,6 +18,7 @@ export interface EventItem {
   image: string;
   imagePos?: string;
   videoUrl?: string;
+  videoUrls?: string[];
   galleryImages?: string[];
   attendeesCount?: number;
   rsvpWaLink?: string;
@@ -25,64 +27,85 @@ export interface EventItem {
 
 export const INITIAL_EVENTS: EventItem[] = [
   {
-    id: 'evento-proximo-1',
-    title: 'Gran Encuentro Élite de Emprendedoras',
-    subtitle: 'Conexiones de Valor, Liderazgo & Alianzas Estratégicas',
-    date: '28 de Agosto, 2026',
-    time: '6:30 PM - 9:30 PM EST',
-    location: 'Lake Nona, Orlando, FL',
-    category: 'Networking',
-    status: 'upcoming',
-    description: 'Un espacio exclusivo diseñado para conectar empresarias y creativas. Presentación del Método R.I.S.E., dinámicas de networking rápido y pitch de negocios.',
-    fullDetails: 'Únete a nuestra jornada interactiva en Orlando donde más de 50 mujeres líderes compartirán herramientas clave sobre marketing digital, finanzas, aceleración de negocios y alianzas estratégicas. Incluye cóctel de bienvenida, espacio de exhibición y directorio impreso.',
-    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1000',
-    attendeesCount: 45,
-    rsvpWaLink: 'https://wa.me/17869618458?text=Hola%20Alejandra%2C%20quisiera%20reservar%20mi%20cupo%20para%20el%20Gran%20Encuentro%20%C3%89lite%20del%2028%20de%20Agosto.',
+    id: 'belleza-entre-nosotras-2025',
+    title: 'Encuentra Tu Belleza Entre Nosotras',
+    subtitle: 'Experiencias de Cuidado, Tips de Belleza & Red de Mujeres',
+    date: '26 de Octubre, 2025',
+    dateIso: '2025-10-26',
+    time: '11:00 AM - 4:00 PM EST',
+    location: 'Pixon at Lake Nona, FL',
+    category: 'Encuentro',
+    status: 'completed',
+    description: 'Un espacio exclusivo creado para inspirarse, aprender y consentirse. Tips de belleza, cuidado de la piel, bienestar, networking, regalos y energía femenina.',
+    fullDetails: 'Celebrado el 26 de Octubre de 2025 en Pixon at Lake Nona, el encuentro "Encuentra Tu Belleza Entre Nosotras" reunió a decenas de emprendedoras y creativas en una jornada inolvidable de cuidado integral, aprendizaje y conexiones de alto valor. Revive la experiencia a través de los videos oficiales y el flyer conmemorativo.',
+    image: 'https://i.ibb.co/jqHm394/Whats-App-Image-2026-07-29-at-10-19-04-PM-1.jpg',
+    imagePos: 'object-[center_20%]',
+    videoUrl: 'https://player.vimeo.com/video/1214152632?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
+    videoUrls: [
+      'https://player.vimeo.com/video/1214152632?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
+      'https://player.vimeo.com/video/1214152631?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479'
+    ],
+    galleryImages: [
+      'https://i.ibb.co/jqHm394/Whats-App-Image-2026-07-29-at-10-19-04-PM-1.jpg'
+    ],
+    attendeesCount: 40,
     featured: true
   },
   {
-    id: 'evento-proximo-2',
-    title: 'Masterclass: Estrategia de Marca & Posicionamiento Digital',
-    subtitle: 'Aumenta tus Ventas y Presencia con Luisana Muñoz',
-    date: '12 de Septiembre, 2026',
-    time: '7:00 PM - 8:30 PM EST',
-    location: 'Modalidad Virtual (Zoom HD Live)',
-    category: 'Masterclass',
-    status: 'upcoming',
-    description: 'Aprende a estructurar un plan de comunicación digital efectivo, embudos de conversión en redes sociales y storytelling que conecta con tu cliente ideal.',
-    fullDetails: 'En esta Masterclass en vivo de 90 minutos, la Lic. Luisana Muñoz (Directora de Marketing) revelará las claves actualizadas para construir una marca memorable en 2026, optimizar tu perfil comercial en WhatsApp y convertir seguidores en clientes recurrentes.',
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1000',
-    attendeesCount: 80,
-    rsvpWaLink: 'https://wa.me/16892557285?text=Hola%20Luisana%2C%20deseo%20inscribirme%20en%20la%20Masterclass%20de%20Estrategia%20de%20Marca%20del%2012%20de%20Septiembre.',
-    featured: false
-  },
-  {
-    id: 'evento-realizado-1',
-    title: 'Primer Simposio Entre Nosotras: Mujeres Élite',
-    subtitle: 'Edición Inaugural 2026 - Celebrando la Excelencia Emprendedora',
-    date: '15 de Mayo, 2026',
-    location: 'Orlando Conference Center, FL',
-    category: 'Conferencia',
+    id: 'cafe-entre-nosotras-2025',
+    title: 'Café Entre Nosotras',
+    subtitle: '1er Encuentro Oficial & Networking de Emprendedoras',
+    date: '27 de Julio, 2025',
+    dateIso: '2025-07-27',
+    time: 'Jornada Inaugural',
+    location: 'Florida Central',
+    category: 'Encuentro',
     status: 'completed',
-    description: 'Más de 70 emprendedoras se reunieron para celebrar el lanzamiento oficial de nuestra plataforma y participar en paneles con especialistas invitadas.',
-    fullDetails: 'Una jornada inspiradora donde disfrutamos de ponencias internacionales sobre liderazgo femenino, branding personal, finanzas saludables y mentoría en vivo. Mira los mejores momentos y testimonios del evento en video.',
-    image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=1000',
-    videoUrl: 'https://player.vimeo.com/video/1203234411?badge=0&autopause=0&player_id=0&app_id=58479',
-    attendeesCount: 75,
+    description: 'Nuestro histórico primer café de encuentro. Un espacio íntimo e inspirador donde las emprendedoras compartieron sus proyectos, experiencias y crearon lazos estratégicos.',
+    fullDetails: 'El 27 de Julio de 2025 marcamos el inicio oficial de nuestra comunidad con el primer "Café Entre Nosotras". Fue una jornada llena de emoción, historias de superación, intercambio de ideas de negocio y profundo apoyo mutuo. Disfruta a continuación de las fotografías oficiales en alta resolución y las memorias en video de este gran hito inaugural.',
+    image: 'https://i.ibb.co/DfK39tLY/Flayer-cafe.jpg',
+    imagePos: 'object-[center_20%]',
+    videoUrl: 'https://player.vimeo.com/video/1214152633?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
+    videoUrls: [
+      'https://player.vimeo.com/video/1214152633?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
+      'https://player.vimeo.com/video/1215324843?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479'
+    ],
+    galleryImages: [
+      'https://i.ibb.co/DfK39tLY/Flayer-cafe.jpg',
+      'https://i.ibb.co/hx1BCnsd/cafe-1.jpg',
+      'https://i.ibb.co/d4gszDB9/cafe-2.jpg',
+      'https://i.ibb.co/Q38s9MgX/cafe-3.jpg',
+      'https://i.ibb.co/JwBf11Qc/cafe-4.jpg'
+    ],
+    attendeesCount: 25,
     featured: true
-  },
-  {
-    id: 'evento-realizado-2',
-    title: 'Taller Intensivo: Método R.I.S.E. para Emprendedoras',
-    subtitle: 'Resiliencia, Innovación, Solidez y Éxito Empresarial',
-    date: '10 de Marzo, 2026',
-    location: 'Lake Nona, FL',
-    category: 'Taller',
-    status: 'completed',
-    description: 'Taller práctico impartido por Alejandra Méndez enfocado en mentalidad de abundancia, metas de facturación y estructuración de modelos de negocio.',
-    fullDetails: 'Las asistentes trabajaron de forma personalizada en sus planes de negocios de 90 días, recibiendo retroalimentación directa y estrategias de aceleración personal.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000',
-    attendeesCount: 30,
-    featured: false
   }
 ];
+
+/**
+ * Helper to process events dynamically:
+ * 1. Checks current date YYYY-MM-DD. If an upcoming event's dateIso has passed, automatically shifts status to 'completed'.
+ * 2. Sorts events strictly chronologically by dateIso (most recent first).
+ */
+export function getSortedAndProcessedEvents(eventsList: EventItem[] = INITIAL_EVENTS): EventItem[] {
+  const todayStr = new Date().toISOString().slice(0, 10); // e.g. '2026-08-03'
+
+  const processed = eventsList.map((evt) => {
+    // If the event is marked upcoming but its dateIso is strictly less than today, auto-transition to completed
+    let currentStatus = evt.status;
+    if (evt.status === 'upcoming' && evt.dateIso && evt.dateIso < todayStr) {
+      currentStatus = 'completed';
+    }
+    return {
+      ...evt,
+      status: currentStatus
+    };
+  });
+
+  // Sort strictly by dateIso descending (most recent realization date first)
+  return processed.sort((a, b) => {
+    if (a.dateIso > b.dateIso) return -1;
+    if (a.dateIso < b.dateIso) return 1;
+    return 0;
+  });
+}

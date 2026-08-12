@@ -47,8 +47,8 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
       title: 'Marketing & Comunicación',
       name: 'Luisana Muñoz',
       role: 'Directora de Marketing',
-      phone: '+1 (689) 255-7285',
-      wa: 'https://wa.me/16892557285?text=Hola%20Luisana%2C%20me%20gustar%C3%ADa%20consultarte%20sobre%20marketing%20y%20comunicaci%C3%B3n'
+      phone: '+1 (689) 255-7265',
+      wa: 'https://wa.me/16892557265?text=Hola%20Luisana%2C%20me%20gustar%C3%ADa%20consultarte%20sobre%20marketing%20y%20comunicaci%C3%B3n'
     },
     {
       title: 'Soporte General & Registro',
@@ -252,6 +252,23 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
         </div>
 
       </div>
+
+      {/* Bottom Navigation Bar */}
+      {onBackToHome && (
+        <div className="pt-6 border-t border-gray-200 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              onBackToHome();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-sans font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
+            <span>Regresar al Inicio / Portal Principal</span>
+          </button>
+        </div>
+      )}
 
     </div>
   );

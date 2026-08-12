@@ -69,8 +69,8 @@ export default function AboutUsSection({ onOpenEntrepreneurProfile }: AboutUsSec
       avatar: 'https://i.ibb.co/2Y8SJ9vK/Whats-App-Image-2025-12-12-at-10-20-03-PM.jpg',
       imagePos: 'object-[center_15%]',
       badge: 'Marketing & Estrategia',
-      phoneFormatted: '+1 (689) 255-7285',
-      contactWa: 'https://wa.me/16892557285?text=Hola%20Luisana%2C%20me%20gustar%C3%ADa%20consultarte%20sobre%20marketing%20y%20comunicaci%C3%B3n%20en%20Entre%20Nosotras'
+      phoneFormatted: '+1 (689) 255-7265',
+      contactWa: 'https://wa.me/16892557265?text=Hola%20Luisana%2C%20me%20gustar%C3%ADa%20consultarte%20sobre%20marketing%20y%20comunicaci%C3%B3n%20en%20Entre%20Nosotras'
     }
   ];
 

@@ -7,34 +7,48 @@ import { SpecialOffer } from './types';
 
 export const SPECIAL_OFFERS: SpecialOffer[] = [
   {
-    id: 'off-np-1',
-    entrepreneurId: 'norely-perez',
-    entrepreneurName: 'Norely Pérez',
-    businessName: 'Norely Hair & Style',
-    productName: 'Corte de Cabello Premium + Lavado Estimulante ⚡',
-    image: 'https://i.ibb.co/1YD6fX7L/corte-1.jpg',
-    description: 'Súper descuento por tiempo limitado para renovar tu estilo por completo. Incluye nuestro diseño de corte premium personalizado, lavado capilar estimulante, secado y peinado final de autor.',
-    originalPrice: 30,
-    discountPrice: 20,
-    offerType: 'flash',
-    stockLimit: 12,
-    stockSold: 9,
-    endsInHours: 4
-  },
-  {
-    id: 'off-am-1',
+    id: 'off-flash-1',
     entrepreneurId: 'alejandra-mendez',
     entrepreneurName: 'Alejandra Méndez',
     businessName: 'Méndez Hair & Beauty',
-    productName: 'Especial Cambio de Look Verano: Balayage & Plex 🌸',
+    productName: 'Tratamiento de Hidratación Profunda Capilar & Peinado',
     image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&q=80&w=600&h=400',
-    description: 'Paquete completo de iluminación balayage premium, con aplicación de aditivo plex protector de fibra capilar, lavado terapéutico, máscara nutritiva, corte de puntas y ondas espectaculares de salón.',
-    originalPrice: 190,
-    discountPrice: 140,
-    offerType: 'seasonal',
-    seasonalEventName: 'Especial Cambio de Look 🌸',
-    stockLimit: 10,
-    stockSold: 7,
-    couponCode: 'LOOKNUEVO'
+    description: 'Lavado terapéutico, tratamiento intensivo de queratina o hidratación profunda con ampolla y secado/modelado profesional de regalo.',
+    originalPrice: 85,
+    discountPrice: 50,
+    offerType: 'flash',
+    stockLimit: 5,
+    stockSold: 3,
+    couponCode: 'RELAMPAGO50'
+  },
+  {
+    id: 'off-flash-2',
+    entrepreneurId: 'maria-gomez',
+    entrepreneurName: 'María Gómez',
+    businessName: 'Delicias Dulces FL',
+    productName: 'Caja Regalo de Alfajores Artesanales & Postres (12 Unid.)',
+    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&q=80&w=600&h=400',
+    description: 'Caja mixta con alfajores de dulce de leche caseros, minitartas de fruta y bombones artesanales hechos el mismo día.',
+    originalPrice: 40,
+    discountPrice: 25,
+    offerType: 'flash',
+    stockLimit: 8,
+    stockSold: 5,
+    couponCode: 'DULCE25'
+  },
+  {
+    id: 'off-flash-3',
+    entrepreneurId: 'carla-valero',
+    entrepreneurName: 'Carla Valero',
+    businessName: 'Valero Legal & Tax Services',
+    productName: 'Consulta de Orientación Financiera e Impuestos Corporativos',
+    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600&h=400',
+    description: 'Sesión personalizada de 45 minutos para estructuración de pequeños negocios en Florida, deducciones y planificación fiscal.',
+    originalPrice: 120,
+    discountPrice: 75,
+    offerType: 'flash',
+    stockLimit: 4,
+    stockSold: 2,
+    couponCode: 'TAXRELAMPAGO'
   }
 ];

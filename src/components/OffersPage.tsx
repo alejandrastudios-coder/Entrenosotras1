@@ -52,6 +52,23 @@ export default function OffersPage({ onBackToHome }: OffersPageProps) {
       {/* Full Special Offers Section */}
       <SpecialOffersSection />
 
+      {/* Bottom Navigation Bar */}
+      {onBackToHome && (
+        <div className="pt-6 border-t border-gray-200 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              onBackToHome();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-sans font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
+            <span>Regresar al Inicio / Portal Principal</span>
+          </button>
+        </div>
+      )}
+
     </div>
   );
 }

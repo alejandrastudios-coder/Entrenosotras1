@@ -50,6 +50,8 @@ export interface Entrepreneur {
   products: Product[];
   status: 'online' | 'offline';
   isPremium?: boolean;
+  isPendingConfirm?: boolean;
+  pendingStatusLabel?: string;
 }
 
 export interface Message {
@@ -85,6 +87,14 @@ export interface SpecialOffer {
 
 export const CATEGORIES = [
   'Todos',
-  'Barbería',
-  'Estilista & Estética'
+  'Estilista & Estética',
+  'Gastronomía',
+  'Organización de Eventos',
+  'Pastelería',
+  'Veterinaria',
+  'Aromaterapia & Bienestar',
+  'Realtor',
+  'Moda & Accesorios',
+  'Seguros & Financieros',
+  'Barbería'
 ] as const;

@@ -65,13 +65,13 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
   };
 
   return (
-    <div id="modal-backdrop" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity duration-300 overflow-y-auto">
+    <div id="modal-backdrop" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-sm transition-opacity duration-300 overflow-y-auto">
       <div 
         id="modal-card" 
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden transform transition-all duration-300 max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-gray-100 overflow-hidden transform transition-all my-auto max-h-[92vh] sm:max-h-[88vh] flex flex-col"
       >
         {/* Modal Header */}
-        <div id="modal-header" className="flex items-center justify-between px-6 py-4 bg-[#3d2c29] text-white shrink-0">
+        <div id="modal-header" className="flex items-center justify-between px-5 sm:px-6 py-4 bg-[#3d2c29] text-white shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#f45f44]/20 border border-[#f45f44]/40 flex items-center justify-center text-[#f45f44]">
               <Store className="w-5 h-5" />
@@ -95,29 +95,30 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
           </button>
         </div>
 
-        {/* Form Container */}
-        <div id="modal-body-scroll" className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+        {/* Main Form container with dedicated scrollable body & sticky action footer */}
+        <form onSubmit={handleSubmitWhatsApp} className="flex flex-col flex-1 min-h-0 overflow-hidden">
           
-          {/* Info Banner */}
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 flex gap-3 items-start">
-            <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <p className="font-bold text-emerald-950 text-sm">
-                Registro directo vía WhatsApp
-              </p>
-              <p className="text-emerald-800 leading-relaxed">
-                Completa tus datos en el siguiente formulario. Al finalizar, haz clic en el botón para enviar tu información directamente por WhatsApp al número <strong className="font-mono text-emerald-950">+1 (407) 218-1294</strong> para la revisión e incorporación de tu vitrina.
-              </p>
+          {/* Form Scrollable Body */}
+          <div id="modal-body-scroll" className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-6 overscroll-contain">
+            
+            {/* Info Banner */}
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 flex gap-3 items-start">
+              <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="font-bold text-emerald-950 text-sm">
+                  Registro directo vía WhatsApp
+                </p>
+                <p className="text-emerald-800 leading-relaxed">
+                  Completa tus datos en el siguiente formulario. Al finalizar, haz clic en el botón para enviar tu información directamente por WhatsApp al número <strong className="font-mono text-emerald-950">+1 (407) 218-1294</strong> para la revisión e incorporación de tu vitrina.
+                </p>
+              </div>
             </div>
-          </div>
 
-          {formError && (
-            <div id="form-error-banner" className="p-3 bg-red-50 border-l-4 border-red-500 rounded-r text-xs text-red-700 font-bold">
-              {formError}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmitWhatsApp} className="space-y-5">
+            {formError && (
+              <div id="form-error-banner" className="p-3 bg-red-50 border-l-4 border-red-500 rounded-r text-xs text-red-700 font-bold">
+                {formError}
+              </div>
+            )}
             
             {/* Step 1: Principal Details */}
             <div className="space-y-4">
@@ -272,7 +273,7 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
             </div>
 
             {/* Step 3: Products and Services Details */}
-            <div className="space-y-4 pt-2">
+            <div className="space-y-4 pt-2 pb-4">
               <h4 className="text-xs font-bold text-[#3d2c29] uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-2">
                 <Store className="w-4 h-4 text-[#f45f44]" />
                 Servicios y Productos Ofrecidos
@@ -296,30 +297,31 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-3 items-center justify-between">
-              <button
-                id="btn-cancel-modal"
-                type="button"
-                onClick={onClose}
-                className="w-full sm:w-auto px-5 py-2.5 text-xs font-semibold rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition cursor-pointer"
-              >
-                Cancelar
-              </button>
+          </div>
 
-              <button
-                id="btn-submit-whatsapp"
-                type="submit"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 font-bold text-sm bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl shadow-lg hover:shadow-xl transition-all cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                Enviar Solicitud por WhatsApp (+1 407 218-1294)
-              </button>
-            </div>
+          {/* Sticky Modal Action Footer */}
+          <div id="modal-footer" className="p-4 sm:px-6 py-3.5 bg-gray-50 border-t border-gray-200 flex flex-col-reverse sm:flex-row gap-3 items-center justify-between shrink-0 shadow-md z-10">
+            <button
+              id="btn-cancel-modal"
+              type="button"
+              onClick={onClose}
+              className="w-full sm:w-auto px-5 py-2.5 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 transition cursor-pointer"
+            >
+              Cancelar
+            </button>
 
-          </form>
+            <button
+              id="btn-submit-whatsapp"
+              type="submit"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 font-bold text-sm bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
+            >
+              <Send className="w-4 h-4" />
+              Enviar Solicitud por WhatsApp (+1 407 218-1294)
+            </button>
+          </div>
 
-        </div>
+        </form>
+
       </div>
     </div>
   );

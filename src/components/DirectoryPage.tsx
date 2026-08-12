@@ -39,8 +39,7 @@ export default function DirectoryPage({
         catLower.includes('barber') || 
         e.instagram.toLowerCase().includes('barber') ||
         e.businessName.toLowerCase().includes('barber') ||
-        e.description.toLowerCase().includes('barber') ||
-        e.id.includes('norely')
+        e.description.toLowerCase().includes('barber')
       )) ||
       (selectedCategory === 'Estilista & Estética' && (
         catLower.includes('estil') ||
@@ -196,12 +195,27 @@ export default function DirectoryPage({
             Únete a nuestro directorio oficial y conecta con cientos de clientes de la comunidad.
           </p>
         </div>
-        <button
-          onClick={onAddBusinessClick}
-          className="px-6 py-3 bg-[#f45f44] hover:bg-[#ff6f55] text-white font-bold text-xs rounded-full shadow-md transition whitespace-nowrap cursor-pointer shrink-0"
-        >
-          Sumar Mi Emprendimiento
-        </button>
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          {onBackToHome && (
+            <button
+              type="button"
+              onClick={() => {
+                onBackToHome();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="px-5 py-3 bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-bold text-xs rounded-full shadow-sm transition whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
+              <span>Regresar al Inicio</span>
+            </button>
+          )}
+          <button
+            onClick={onAddBusinessClick}
+            className="px-6 py-3 bg-[#f45f44] hover:bg-[#ff6f55] text-white font-bold text-xs rounded-full shadow-md transition whitespace-nowrap cursor-pointer shrink-0"
+          >
+            Sumar Mi Emprendimiento
+          </button>
+        </div>
       </div>
 
     </div>

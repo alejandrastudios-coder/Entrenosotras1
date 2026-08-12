@@ -7,74 +7,12 @@ import { Entrepreneur } from './types';
 
 export const INITIAL_ENTREPRENEURS: Entrepreneur[] = [
   {
-    id: 'norely-perez',
-    name: 'Norely Pérez',
-    businessName: 'Norely Hair & Style',
-    category: 'Barbería',
-    description: 'Atención por cita los fines de semana en Lake Nona, Saint Cloud, Orlando y Deltona. En Deltona también disponible de lunes a viernes después de las 6:00 PM.',
-    fullBio: 'Hola, soy Norely Pérez. Me apasiona el arte de la peluquería y el estilismo capilar clásico y moderno, adaptando técnicas de precisión con las últimas tendencias de diseño y corte para toda la familia. Atiendo exclusivamente por cita los fines de semana (sábados y domingos) con al menos 3 días de anticipación en las zonas de Lake Nona, Saint Cloud, Orlando y Deltona. Además, si te encuentras en la zona de Deltona, también tengo disponibilidad para atenderte de lunes a viernes después de las 6:00 PM y fines de semana. Mi objetivo es brindar una experiencia relajante y un resultado impecable en cada visita. ¡Ponte en contacto directo conmigo por WhatsApp con 3 días de anticipación para reservar tu espacio!',
-    avatar: 'https://i.ibb.co/1YD6fX7L/corte-1.jpg',
-    coverImage: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800&h=400',
-    location: 'Lake Nona, Saint Cloud, Orlando & Deltona',
-    rating: 5.0,
-    reviewsCount: 24,
-    status: 'online',
-    isPremium: true,
-    phone: '+13217468867',
-    instagram: '@norely.barber',
-    email: 'contacto@norelybarber.com',
-    products: [
-      {
-        id: 'np-p1',
-        name: 'Corte de Cabello Premium',
-        description: 'Corte personalizado adaptado a tus facciones, lavado capilar estimulante, secado y modelado con productos de primera calidad, ejecutado con precisión.',
-        price: 30,
-        image: 'https://i.ibb.co/1YD6fX7L/corte-1.jpg',
-        tag: 'Más vendido'
-      },
-      {
-        id: 'np-p4',
-        name: 'Corte Infantil 👦',
-        description: 'Servicio de corte especial para los más pequeños con toda la paciencia, cuidado y la mejor onda para que disfruten su experiencia de cambio de look.',
-        price: 25,
-        image: 'https://i.ibb.co/27Mk1x9C/Corte-con-jose.jpg',
-        tag: 'Especial Niños'
-      }
-    ],
-    reviews: [
-      {
-        id: 'r-np-1',
-        author: 'Carlos M.',
-        rating: 5,
-        comment: 'Norely es sumamente detallista y profesional. El corte quedó impecable y el ambiente es de primera.',
-        date: 'Hace 2 días'
-      },
-      {
-        id: 'r-np-2',
-        author: 'John D.',
-        rating: 5,
-        comment: 'Excelente atención, sumamente profesional y puntual. El servicio a domicilio o por cita coordinada es fantástico.',
-        date: 'Hace 1 semana'
-      }
-    ],
-    faqs: [
-      {
-        question: '¿En qué zonas trabajas y en qué horarios?',
-        answer: 'Ofrezco servicios personalizados en las zonas de Lake Nona, Saint Cloud, Orlando y Deltona los sábados y domingos (fines de semana). Adicionalmente, si te encuentras en la zona de Deltona, puedo atenderte también de lunes a viernes después de las 6:00 PM.'
-      },
-      {
-        question: '¿Con cuánta anticipación debo reservar mi turno?',
-        answer: 'Para garantizar la mejor organización y traslados óptimos, requerimos que todas las citas sean agendadas con al menos 3 días de anticipación. ¡Escríbeme por WhatsApp para agendar!'
-      }
-    ]
-  },
-  {
     id: 'alejandra-mendez',
     name: 'Alejandra Méndez',
     businessName: 'Méndez Hair & Beauty',
     category: 'Estilista & Estética',
     description: 'Estilista profesional y colorista experta especializada en iluminaciones, balayage y alisados en Lake Nona.',
-    fullBio: 'Hola, soy Alejandra Méndez. Ofrezco servicios de peluquería de primer nivel, especializándome en coloración avanzada (balayage, baby lights, reflejos), tratamientos de hidratación y reconstrucción profunda, alisados orgánicos de alta duración, y cortes modernos adaptados a tu estilo personal. En mi espacio en Lake Nona, priorizo siempre la salud de tu fibra capilar, utilizando productos de la más alta gama profesional. ¡Escríbeme para diseñar juntas tu nuevo look de ensueño!',
+    fullBio: 'Hola, soy Alejandra Méndez. Ofrezco servicios de peluquería de primer nivel, especializándome en coloración avanzada (balayage, baby lights, reflejos), tratamientos de hidratación y reconstrucción profunda, alisados orgánicos de alta duración, y cortes modernos adaptados a tu estilo personal. En mi espacio en Lake Nona, priorizo siempre la salud de tu fibra capilar, utilizando productos de la más alta gama profesional. ¡Escríbeme para diseñar juntas tu nuevo look de sueño!',
     avatar: 'https://i.ibb.co/1fQwBH1c/Screenshot-2026-06-24-163407.png',
     avatarPos: 'object-[center_12%]',
     coverImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=800&h=400',
@@ -132,15 +70,191 @@ export const INITIAL_ENTREPRENEURS: Entrepreneur[] = [
         answer: 'Sí, trabajamos con alisados orgánicos certificados de última generación que no contienen formol, cuidando al máximo la salud de tu cabello y el bienestar general.'
       }
     ]
+  },
+  {
+    id: 'pending-gastronomia',
+    name: 'Espacio Reservado',
+    businessName: 'Gastronomía & Sabores Latinos',
+    category: 'Gastronomía',
+    description: 'Casilla oficial para chef, servicio de banquetes o comida artesanal latina. En proceso de asignación y verificación.',
+    fullBio: 'Este espacio del directorio oficial de Entre Nosotras está reservado para una especialista en gastronomía y servicios de catering en la Florida Central. ¿Tienes un emprendimiento gastronómico? Postula tu negocio a la red.',
+    avatar: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Orlando & Kissimmee, FL',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: [
+      {
+        question: '¿Cómo puedo postular mi emprendimiento gastronómico?',
+        answer: 'Haz clic en "Sumar Mi Emprendimiento" o escríbenos directamente por WhatsApp para postular tu menú o catering.'
+      }
+    ]
+  },
+  {
+    id: 'pending-eventos',
+    name: 'Espacio Reservado',
+    businessName: 'Organización de Eventos & Fiestas',
+    category: 'Organización de Eventos',
+    description: 'Casilla asignada a planificadoras de eventos, decoradoras y banquetes. En proceso de verificación.',
+    fullBio: 'Estamos seleccionando al equipo de organización de eventos y decoración de fiestas oficial para recomendar a nuestra comunidad en Florida Central.',
+    avatar: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Florida Central',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
+  },
+  {
+    id: 'pending-pasteleria',
+    name: 'Espacio Reservado',
+    businessName: 'Pastelería & Repostería de Autor',
+    category: 'Pastelería',
+    description: 'Casilla asignada a repostería artesanal, tortas personalizadas y mesas dulces por encargo. En proceso de confirmación.',
+    fullBio: 'Próximamente estaremos confirmando la repostería artesanal oficial de la red. Si elaboras postres o tortas personalizadas en Florida Central, solicita tu ingreso.',
+    avatar: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Orlando, FL',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
+  },
+  {
+    id: 'pending-veterinaria',
+    name: 'Espacio Reservado',
+    businessName: 'Veterinaria & Cuidado Pet Care',
+    category: 'Veterinaria',
+    description: 'Casilla asignada a servicios veterinarios, estética canina y cuidado de mascotas. En proceso de validación.',
+    fullBio: 'Espacio destinado para la especialista en salud animal y pet care recomendada por la red Entre Nosotras.',
+    avatar: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Florida Central',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
+  },
+  {
+    id: 'pending-aromaterapia',
+    name: 'Espacio Reservado',
+    businessName: 'Aromaterapia & Bienestar Holístico',
+    category: 'Aromaterapia & Bienestar',
+    description: 'Casilla asignada para aceites esenciales, productos de cosmetología natural y terapias holísticas. En proceso de verificación.',
+    fullBio: 'Reservado para marcas de aromaterapia, cuidado natural de la piel y bienestar integral en Florida.',
+    avatar: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Orlando & Saint Cloud, FL',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
+  },
+  {
+    id: 'pending-realtor',
+    name: 'Espacio Reservado',
+    businessName: 'Asesora Inmobiliaria & Realtor',
+    category: 'Realtor',
+    description: 'Casilla asignada para servicios de bienes raíces, compra, venta y gestión inmobiliaria en Florida.',
+    fullBio: 'Buscamos y validamos a la asesora de bienes raíces certificada para orientar a nuestras emprendedoras e integrantes.',
+    avatar: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Orlando / Kissimmee, FL',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
+  },
+  {
+    id: 'pending-moda',
+    name: 'Espacio Reservado',
+    businessName: 'Boutique, Moda & Accesorios',
+    category: 'Moda & Accesorios',
+    description: 'Casilla asignada a ropa femenina, calzado, joyería artesanal y accesorios exclusivos. En proceso de asignación.',
+    fullBio: 'Espacio destinado a tiendas de moda independiente y diseñadoras de accesorios en la comunidad.',
+    avatar: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Kissimmee & Lake Nona, FL',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
+  },
+  {
+    id: 'pending-seguros',
+    name: 'Espacio Reservado',
+    businessName: 'Seguros & Servicios Financieros',
+    category: 'Seguros & Financieros',
+    description: 'Casilla asignada para seguros de vida, salud, negocios y planificación financiera. En proceso de validación.',
+    fullBio: 'Espacio reservado para agentes certificadas de seguros y asesoras financieras para la familia latina.',
+    avatar: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=300&h=300',
+    coverImage: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800&h=400',
+    location: 'Florida Central',
+    rating: 5.0,
+    reviewsCount: 0,
+    status: 'offline',
+    isPendingConfirm: true,
+    pendingStatusLabel: 'En espera por confirmar',
+    phone: '+14072181294',
+    instagram: '@entrenosotras.fl',
+    email: 'contacto@entrenosotras.org',
+    products: [],
+    reviews: [],
+    faqs: []
   }
 ];
 
 export const FALLBACK_CHAT_RESPONSES: Record<string, string[]> = {
-  'norely-perez': [
-    "¡Hola! Qué gusto saludarte 💈 ¿Estás buscando reservar un turno para corte de cabello premium o infantil?",
-    "Ofrecemos un servicio de estilismo 100% personalizado y con total dedicación. ¿Te gustaría conocer la disponibilidad de turnos?",
-    "Recuerda que para darte la mejor atención, coordinamos todas las citas con al menos 3 días de anticipación."
-  ],
   'alejandra-mendez': [
     "¡Hola! Bienvenida a Méndez Hair & Beauty ✨ ¿Qué servicio te gustaría realizarte hoy?",
     "Especialmente en Lake Nona realizo trabajos de coloración avanzada y balayage espectaculares cuidando tu salud capilar. ¿Querés reservar un turno de diagnóstico gratuito?",

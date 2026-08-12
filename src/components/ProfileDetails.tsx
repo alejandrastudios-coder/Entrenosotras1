@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { 
   X, MapPin, Instagram, Mail, Phone, Calendar, 
-  ShoppingBag, Star, HelpCircle, MessageSquare, Award, CheckCircle 
+  ShoppingBag, Star, HelpCircle, MessageSquare, Award, CheckCircle, ArrowLeft
 } from 'lucide-react';
 import { Entrepreneur, Product, Review } from '../types';
 
@@ -114,20 +114,34 @@ export default function ProfileDetails({ entrepreneur, onClose, onAddReview }: P
   };
 
   return (
-    <div id="p-modal-backdrop" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
+    <div id="p-modal-backdrop" className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
       <div 
         id="p-modal-card" 
-        className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden max-h-[92vh] flex flex-col transform transition-all"
+        className="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden max-h-[94vh] flex flex-col transform transition-all my-auto"
       >
-        {/* Close Button overlapping cover image */}
-        <button 
-          id="btn-close-pmodal"
-          onClick={onClose} 
-          type="button"
-          className="absolute top-4 right-4 z-20 p-2 text-white bg-black/30 hover:bg-black/55 backdrop-blur-md rounded-full transition-all border border-white/10"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {/* Prominent Top Bar Navigation */}
+        <div className="bg-[#3d2c29] text-white px-4 sm:px-6 py-3 flex items-center justify-between border-b border-white/10 shrink-0">
+          <button 
+            id="btn-close-pmodal"
+            onClick={onClose} 
+            type="button"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#523d39] hover:bg-[#684e49] text-[#e9c8bc] text-xs font-bold transition shadow-xs cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
+            <span>Regresar al Directorio</span>
+          </button>
+          
+          <span className="text-xs font-mono text-[#e9c8bc] hidden sm:inline font-bold truncate max-w-xs">{entrepreneur.businessName}</span>
+          
+          <button 
+            onClick={onClose} 
+            type="button"
+            className="p-1.5 rounded-full hover:bg-white/10 text-white transition cursor-pointer"
+            title="Cerrar"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Cover Image & Branding Header */}
         <div id="pmodal-header" className="relative h-44 sm:h-56 overflow-hidden shrink-0">
@@ -753,6 +767,29 @@ export default function ProfileDetails({ entrepreneur, onClose, onAddReview }: P
           )}
 
         </div>
+
+        {/* Footer Bar Navigation */}
+        <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-100 flex items-center justify-between gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] text-xs font-bold transition shadow-xs cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
+            <span>Regresar al Directorio</span>
+          </button>
+
+          <a
+            href={`https://wa.me/${entrepreneur.phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(`Hola ${entrepreneur.name}, te escribo desde la plataforma de la comunidad Entre Nosotras.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold transition shadow-xs cursor-pointer"
+          >
+            <Phone className="w-3.5 h-3.5" />
+            <span>Contactar Emprendedora</span>
+          </a>
+        </div>
+
       </div>
     </div>
   );

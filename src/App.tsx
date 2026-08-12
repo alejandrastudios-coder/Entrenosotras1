@@ -38,6 +38,9 @@ export default function App() {
           e.name !== '1' && 
           e.businessName !== '1' && 
           e.id !== '1' &&
+          e.id !== 'norely-perez' &&
+          !e.name.toLowerCase().includes('norely') &&
+          !e.businessName.toLowerCase().includes('norely') &&
           !e.name.toLowerCase().includes('1 de barberia') &&
           !e.businessName.toLowerCase().includes('1 de barberia')
         );
@@ -104,8 +107,7 @@ export default function App() {
         catLower.includes('barber') || 
         e.instagram.toLowerCase().includes('barber') ||
         e.businessName.toLowerCase().includes('barber') ||
-        e.description.toLowerCase().includes('barber') ||
-        e.id.includes('norely')
+        e.description.toLowerCase().includes('barber')
       )) ||
       (selectedCategory === 'Estilista & Estética' && (
         catLower.includes('estil') ||
@@ -158,14 +160,26 @@ export default function App() {
             <div className="w-full max-w-none mx-auto">
               <div className="relative w-full bg-black" style={{ paddingBottom: '56.25%' }}>
                 <iframe 
-                  src="https://player.vimeo.com/video/1203234411?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;background=1&amp;playsinline=1" 
+                  src="https://player.vimeo.com/video/1215912073?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;background=1&amp;playsinline=1" 
                   frameBorder="0" 
                   allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
                   referrerPolicy="strict-origin-when-cross-origin" 
-                  className="absolute top-0 left-0 w-full h-full"
+                  className="absolute top-0 left-0 w-full h-full object-cover"
                   style={{ border: 'none' }}
-                  title="Entre_Nosotras_video_con_logo"
+                  title="Hero"
                 />
+
+                {/* Logo Superpuesto Proporcional y Responsivo (Sin caja de fondo, 100% opaco para cubrir la mancha en video) */}
+                <div 
+                  id="hero-overlay-logo"
+                  className="absolute bottom-[3.5%] right-[2.5%] w-[13.5%] min-w-[52px] max-w-[170px] aspect-square z-20 pointer-events-none flex items-center justify-center drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
+                >
+                  <img 
+                    src="https://i.ibb.co/23VcLTbq/Whats-App-Image-2026-07-29-at-9-29-35-PM.jpg" 
+                    alt="Entre Nosotras Logo" 
+                    className="w-full h-full rounded-full object-cover opacity-100 border-2 border-white/50 shadow-2xl bg-[#332422]"
+                  />
+                </div>
               </div>
             </div>
           </section>
@@ -173,104 +187,11 @@ export default function App() {
           {/* Main Landing Sections Container */}
           <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 space-y-12">
             
-            {/* SEGUNDA SECCIÓN: Ofertas Relámpago de la Comunidad */}
-            <SpecialOffersSection />
-
-            {/* TERCERA SECCIÓN: Buscador & Introducción de Emprendimientos */}
-            <section id="directory-intro-section" className="space-y-6">
-              
-              {/* Introducción Minimalista y Elegante */}
-              <div className="text-center max-w-3xl mx-auto space-y-3 px-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-[#f45f44] bg-[#f45f44]/10">
-                  <Store className="w-3.5 h-3.5" />
-                  Directorio Verificado
-                </span>
-                <h2 className="font-sans font-black text-2xl sm:text-4xl text-[#3d2c29] tracking-tight">
-                  Encuentra el servicio que necesitas
-                </h2>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-light">
-                  Dentro de la comunidad podrás encontrar profesionales, emprendimientos, especialistas, empresas y servicios recomendados por las mismas integrantes en la Florida Central.
-                </p>
-              </div>
-
-              {/* Buscador & Filtros */}
-              <div id="directory-controls" className="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm space-y-4">
-                <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-                  
-                  {/* Buscador por Nombre, Empresa, Categoría, Servicio, Ubicación */}
-                  <div className="relative flex-1">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                      <Search className="w-4 h-4 text-gray-400" />
-                    </span>
-                    <input 
-                      type="text" 
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Buscar por nombre, empresa, categoría, servicio o ubicación..." 
-                      className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
-                    />
-                    {searchQuery && (
-                      <button
-                        onClick={() => setSearchQuery('')}
-                        type="button"
-                        className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 cursor-pointer"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Rubros selector */}
-                  <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none shrink-0 select-none">
-                    <SlidersHorizontal className="w-4 h-4 text-gray-400 shrink-0 hidden sm:block" />
-                    <div className="flex gap-2">
-                      {CATEGORIES.map((cat) => (
-                        <button
-                          key={cat}
-                          onClick={() => setSelectedCategory(cat)}
-                          type="button"
-                          className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all uppercase tracking-wide cursor-pointer ${
-                            selectedCategory === cat 
-                              ? 'bg-[#3d2c29] text-[#e9c8bc] shadow-sm' 
-                              : 'bg-gray-50 text-gray-500 hover:bg-gray-100/80 hover:text-gray-800'
-                          }`}
-                        >
-                          {cat}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              {/* Sample Grid Preview (Limit 4 cards on home for clean look) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {filteredEntrepreneurs.slice(0, 4).map((ent) => (
-                  <EntrepreneurCard 
-                    key={ent.id}
-                    entrepreneur={ent}
-                    onOpenDetails={(id) => setSelectedEntrepreneurId(id)}
-                  />
-                ))}
-              </div>
-
-              {/* Button to View Full Directory */}
-              <div className="text-center pt-2">
-                <button
-                  onClick={() => handleSelectTab('directory')}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-bold text-xs rounded-full shadow-md hover:shadow-lg transition cursor-pointer"
-                >
-                  <Store className="w-4 h-4 text-[#f45f44]" />
-                  <span>Ver Directorio Completo de Emprendimientos ({entrepreneurs.length})</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-
-            </section>
-
-            {/* BLOQUES INVITACIÓN / PUERTAS DE ENTRADA A LAS OTRAS PÁGINAS */}
-            <HomepageDoorways onNavigate={handleSelectTab} />
+            {/* PORTAL DE SECCIONES (ETIQUETAS INTERACTIVAS CON IMAGEN) */}
+            <HomepageDoorways 
+              onNavigate={handleSelectTab} 
+              totalEntrepreneursCount={entrepreneurs.length} 
+            />
 
           </div>
         </main>
@@ -329,7 +250,7 @@ export default function App() {
       {/* 7. DEDICATED COMMUNITY RESOURCES PAGE */}
       {activeTab === 'resources' && (
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:px-6">
-          <CommunityResourcesSection />
+          <CommunityResourcesSection onBackToHome={() => handleSelectTab('home')} />
         </main>
       )}
 

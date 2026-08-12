@@ -45,13 +45,21 @@ export default function EntrepreneurCard({ entrepreneur, onOpenDetails }: Entrep
         <span 
           id={`status-badge-${entrepreneur.id}`}
           className={`absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 text-[9px] font-bold uppercase rounded-full tracking-wider ${
-            entrepreneur.status === 'online' 
-              ? 'bg-green-500/90 text-white' 
-              : 'bg-gray-700/80 text-gray-200'
+            entrepreneur.isPendingConfirm
+              ? 'bg-amber-500/90 text-white shadow-xs'
+              : entrepreneur.status === 'online' 
+                ? 'bg-green-500/90 text-white' 
+                : 'bg-gray-700/80 text-gray-200'
           }`}
         >
-          <span className={`w-1.5 h-1.5 rounded-full ${entrepreneur.status === 'online' ? 'bg-white animate-pulse' : 'bg-gray-400'}`} />
-          {entrepreneur.status === 'online' ? 'Activa' : 'Desconectada'}
+          <span className={`w-1.5 h-1.5 rounded-full ${
+            entrepreneur.isPendingConfirm 
+              ? 'bg-amber-200 animate-ping' 
+              : entrepreneur.status === 'online' 
+                ? 'bg-white animate-pulse' 
+                : 'bg-gray-400'
+          }`} />
+          {entrepreneur.isPendingConfirm ? (entrepreneur.pendingStatusLabel || 'En espera por confirmar') : (entrepreneur.status === 'online' ? 'Activa' : 'Desconectada')}
         </span>
       </div>
 
@@ -68,12 +76,18 @@ export default function EntrepreneurCard({ entrepreneur, onOpenDetails }: Entrep
           </div>
         </div>
 
-        {/* Rating Stars */}
-        <div id={`ratings-wrapper-${entrepreneur.id}`} className="flex items-center gap-1 text-xs font-semibold text-gray-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-100/50">
-          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-          <span>{entrepreneur.rating.toFixed(1)}</span>
-          <span className="text-gray-400 font-normal">({entrepreneur.reviewsCount})</span>
-        </div>
+        {/* Rating Stars or Pending Tag */}
+        {entrepreneur.isPendingConfirm ? (
+          <div id={`ratings-wrapper-${entrepreneur.id}`} className="flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200/60 uppercase tracking-wider">
+            <span>En Selección</span>
+          </div>
+        ) : (
+          <div id={`ratings-wrapper-${entrepreneur.id}`} className="flex items-center gap-1 text-xs font-semibold text-gray-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-100/50">
+            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <span>{entrepreneur.rating.toFixed(1)}</span>
+            <span className="text-gray-400 font-normal">({entrepreneur.reviewsCount})</span>
+          </div>
+        )}
       </div>
 
       {/* Main Content Info */}
