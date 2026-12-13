@@ -4,7 +4,9 @@
  */
 
 import express from "express";
+import fs from "fs";
 import path from "path";
+import crypto from "crypto";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
@@ -15,6 +17,53 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+
+// Dedicated v1beta Gemini client for speechMetadata / Gemini 3.8 TTS
+const ttsAi = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || "",
+  apiVersion: "v1beta",
+  httpOptions: {
+    headers: {
+      "User-Agent": "aistudio-build",
+    },
+  },
+});
+
+const welcomeVoiceCache = new Map<string, string>();
+const TTS_CACHE_DIR = path.join(process.cwd(), ".tts-cache");
+let ttsQuotaCooldownUntil = 0;
+
+function getDiskCachePath(cacheKey: string): string {
+  const hash = crypto.createHash("sha256").update(cacheKey).digest("hex").slice(0, 24);
+  return path.join(TTS_CACHE_DIR, `${hash}.wav`);
+}
+
+function readDiskCachedVoice(cacheKey: string): string | null {
+  try {
+    const filePath = getDiskCachePath(cacheKey);
+    if (fs.existsSync(filePath)) {
+      return fs.readFileSync(filePath).toString("base64");
+    }
+  } catch {
+    // Ignore disk read errors
+  }
+  return null;
+}
+
+function writeDiskCachedVoice(cacheKey: string, base64Audio: string): void {
+  try {
+    fs.mkdirSync(TTS_CACHE_DIR, { recursive: true });
+    fs.writeFileSync(getDiskCachePath(cacheKey), Buffer.from(base64Audio, "base64"));
+  } catch {
+    // Ignore disk write errors
+  }
+}
+
+function isQuotaError(error: any): boolean {
+  const status = error?.status || error?.code;
+  const msg = String(error?.message || "");
+  return status === 429 || msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
+}
 
 // Fallback response database in case Gemini is not configured
 const FALLBACK_RESPONSES: Record<string, { welcome: string; products: string; shipping: string; general: string[] }> = {
@@ -169,6 +218,123 @@ INSTRUCCIONES DE COMPORTAMIENTO Y RESPUESTA:
     const historyLength = Array.isArray(history) ? history.length : 0;
     const reply = getFallbackReply(entrepreneurId, message, historyLength);
     return res.json({ text: reply, isFallback: true, error: error.message });
+  }
+});
+
+async function synthesizeWelcomeVoice(
+  entrepreneurId: string,
+  rawText: string
+): Promise<{ audioBase64: string; cached: boolean; quotaExceeded?: boolean } | null> {
+  const cleanText = rawText
+    .replace(/\s*·\s*/g, ", ")
+    .replace(/\bR\.I\.S\.E\.?/gi, "Rise")
+    .trim()
+    .slice(0, 480);
+  const cacheKey = `${entrepreneurId || "default"}:${cleanText}`;
+
+  const memCached = welcomeVoiceCache.get(cacheKey);
+  if (memCached) {
+    return { audioBase64: memCached, cached: true };
+  }
+
+  const diskCached = readDiskCachedVoice(cacheKey);
+  if (diskCached) {
+    welcomeVoiceCache.set(cacheKey, diskCached);
+    return { audioBase64: diskCached, cached: true };
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+    return null;
+  }
+
+  if (Date.now() < ttsQuotaCooldownUntil) {
+    return { audioBase64: "", cached: false, quotaExceeded: true };
+  }
+
+  const response = await ttsAi.models.generateContent({
+    model: "gemini-3.8-flash-lite-tts",
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: cleanText,
+            speechMetadata: {
+              style:
+                "Voz femenina muy cálida, alegre, cercana, sonriente y motivadora en español latinoamericano",
+            },
+          },
+        ],
+      },
+    ],
+    config: {
+      responseModalities: ["AUDIO"],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName: "Kore" },
+        },
+      },
+    },
+  });
+
+  const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+  if (!base64Audio) {
+    throw new Error("No se recibió audio del modelo de voz");
+  }
+
+  if (welcomeVoiceCache.size >= 50) {
+    const oldestKey = welcomeVoiceCache.keys().next().value;
+    if (oldestKey) welcomeVoiceCache.delete(oldestKey);
+  }
+  welcomeVoiceCache.set(cacheKey, base64Audio);
+  writeDiskCachedVoice(cacheKey, base64Audio);
+
+  return { audioBase64: base64Audio, cached: false };
+}
+
+// API endpoint for warm, motivating Spanish welcome voice narration (Gemini 3.8 TTS)
+app.post("/api/welcome-voice", async (req, res) => {
+  const { entrepreneurId, text } = req.body || {};
+
+  if (!text || typeof text !== "string" || !text.trim()) {
+    return res.status(400).json({ error: "Texto de bienvenida requerido" });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
+    return res.status(503).json({ error: "Servicio de voz TTS no configurado en el servidor" });
+  }
+
+  try {
+    const result = await synthesizeWelcomeVoice(entrepreneurId || "default", text);
+    if (!result) {
+      return res.status(503).json({ error: "Servicio de voz TTS no configurado en el servidor" });
+    }
+    if (result.quotaExceeded) {
+      return res.status(429).json({
+        error: "Cuota diaria de voz TTS alcanzada temporalmente",
+        quotaExceeded: true,
+      });
+    }
+    return res.json({
+      audioBase64: result.audioBase64,
+      mimeType: "audio/wav",
+      cached: result.cached,
+    });
+  } catch (error: any) {
+    if (isQuotaError(error)) {
+      if (Date.now() >= ttsQuotaCooldownUntil) {
+        console.warn("Gemini TTS quota limit reached; pausing server TTS requests temporarily.");
+      }
+      ttsQuotaCooldownUntil = Date.now() + 60 * 60 * 1000;
+      return res.status(429).json({
+        error: "Cuota diaria de voz TTS alcanzada temporalmente",
+        quotaExceeded: true,
+      });
+    }
+    console.warn("Gemini TTS fallback triggered:", error?.message || error);
+    return res.status(502).json({ error: "Error generando la voz de bienvenida" });
   }
 });
 

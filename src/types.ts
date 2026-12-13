@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { WelcomeSoundTheme } from './utils/welcomeSound';
+
 export interface Product {
   id: string;
   name: string;
@@ -50,6 +52,9 @@ export interface Entrepreneur {
   instagram: string;
   email: string;
   slogan?: string;
+  welcomeTitle?: string;
+  welcomeQuote?: string;
+  soundTheme?: WelcomeSoundTheme;
   catalogUrl?: string;
   externalLinks?: { label: string; url: string }[];
   galleryImages?: { src: string; alt: string }[];

@@ -24,6 +24,11 @@ import { INITIAL_ENTREPRENEURS } from './data';
 import { Entrepreneur, Review, CATEGORIES } from './types';
 import { useLanguage } from './i18n/LanguageContext';
 import { LOCAL_IMAGES } from './assets/localImages';
+import {
+  unlockWelcomeAudio,
+  startSiteWelcomeAudio,
+  COMMUNITY_WELCOME_TEXT,
+} from './utils/welcomeSound';
 
 export default function App() {
   const { t } = useLanguage();
@@ -65,6 +70,11 @@ export default function App() {
             );
           return {
             ...e,
+            ...(freshTemplate ? {
+              welcomeTitle: freshTemplate.welcomeTitle,
+              welcomeQuote: freshTemplate.welcomeQuote,
+              soundTheme: freshTemplate.soundTheme,
+            } : {}),
             ...(freshTemplate && e.id === 'alejandra-mendez' ? {
               businessName: freshTemplate.businessName,
               avatar: freshTemplate.avatar,
@@ -130,6 +140,11 @@ export default function App() {
       console.error('Error saving profiles:', err);
     }
   }, [entrepreneurs]);
+
+  // Play brief community welcome voice + gentle ambient soundscape on page load (zero visual overlay)
+  useEffect(() => {
+    startSiteWelcomeAudio(COMMUNITY_WELCOME_TEXT);
+  }, []);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState('');
@@ -279,7 +294,10 @@ export default function App() {
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:px-6">
           <DirectoryPage 
             entrepreneurs={entrepreneurs}
-            onOpenDetails={(id) => setSelectedEntrepreneurId(id)}
+            onOpenDetails={(id) => {
+              unlockWelcomeAudio();
+              setSelectedEntrepreneurId(id);
+            }}
             onAddBusinessClick={() => setAddBusinessOpen(true)}
             onBackToHome={() => handleSelectTab('home')}
           />
@@ -291,7 +309,10 @@ export default function App() {
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:px-6">
           <CommunityPage 
             onBackToHome={() => handleSelectTab('home')}
-            onOpenEntrepreneurProfile={(id) => setSelectedEntrepreneurId(id)}
+            onOpenEntrepreneurProfile={(id) => {
+              unlockWelcomeAudio();
+              setSelectedEntrepreneurId(id);
+            }}
             onOpenAddBusinessModal={() => setAddBusinessOpen(true)}
           />
         </main>
@@ -309,7 +330,10 @@ export default function App() {
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 sm:px-6">
           <EventsPage 
             onBackToHome={() => handleSelectTab('home')}
-            onOpenEntrepreneurProfile={(id) => setSelectedEntrepreneurId(id)}
+            onOpenEntrepreneurProfile={(id) => {
+              unlockWelcomeAudio();
+              setSelectedEntrepreneurId(id);
+            }}
           />
         </main>
       )}

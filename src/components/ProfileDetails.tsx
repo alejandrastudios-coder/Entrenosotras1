@@ -3,13 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X, MapPin, Instagram, Mail, Phone, ExternalLink,
-  ShoppingBag, Star, HelpCircle, MessageSquare, Award, CheckCircle, ArrowLeft
+  ShoppingBag, Star, HelpCircle, MessageSquare, Award, CheckCircle, ArrowLeft,
+  Volume2, VolumeX, ArrowRight
 } from 'lucide-react';
 import { Entrepreneur, Product, Review } from '../types';
 import { useLanguage } from '../i18n/LanguageContext';
+import { playEntrepreneurWelcomeExperience, formatWelcomeSpokenText } from '../utils/welcomeSound';
 
 interface ProfileDetailsProps {
   entrepreneur: Entrepreneur;
@@ -22,7 +24,99 @@ type ActiveTab = 'bio' | 'products' | 'reviews' | 'faq';
 export default function ProfileDetails({ entrepreneur, onClose, onAddReview }: ProfileDetailsProps) {
   const [activeTab, setActiveTab] = useState<ActiveTab>('bio');
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+  const [showWelcome, setShowWelcome] = useState<boolean>(true);
+  const [isWelcomeFading, setIsWelcomeFading] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isAudioPlaying, setIsAudioPlaying] = useState<boolean>(true);
+  const stopAudioRef = useRef<(() => void) | null>(null);
   const { t, translateCategory } = useLanguage();
+
+  const spokenGreetingText = formatWelcomeSpokenText(
+    entrepreneur.welcomeTitle || `Bienvenidos a ${entrepreneur.businessName}`,
+    entrepreneur.welcomeQuote || entrepreneur.description
+  );
+
+  // Dismiss only the visual welcome curtain — let the voice continue playing until finished
+  const dismissWelcome = () => {
+    setIsWelcomeFading(true);
+    window.setTimeout(() => {
+      setShowWelcome(false);
+    }, 320);
+  };
+
+  // Play warm motivating voice + organic soundscape immediately; only stop on mute or modal close
+  useEffect(() => {
+    let fadeTimer: number | undefined;
+    let hideTimer: number | undefined;
+    let curtainClosed = false;
+
+    const closeWelcomeCurtain = (delayMs = 450) => {
+      if (curtainClosed) return;
+      curtainClosed = true;
+      fadeTimer = window.setTimeout(() => {
+        setIsWelcomeFading(true);
+      }, delayMs);
+      hideTimer = window.setTimeout(() => {
+        setShowWelcome(false);
+      }, delayMs + 340);
+    };
+
+    if (!isMuted) {
+      setIsAudioPlaying(true);
+      stopAudioRef.current = playEntrepreneurWelcomeExperience({
+        entrepreneurId: entrepreneur.id,
+        spokenText: spokenGreetingText,
+        theme: entrepreneur.soundTheme || 'breeze',
+        onVoiceEnded: () => {
+          setIsAudioPlaying(false);
+          stopAudioRef.current = null;
+          closeWelcomeCurtain(450);
+        },
+      });
+    } else {
+      setIsAudioPlaying(false);
+      closeWelcomeCurtain(2200);
+    }
+
+    // Safety guard hides curtain only — never interrupts ongoing voice
+    const safetyTimer = window.setTimeout(() => {
+      closeWelcomeCurtain(0);
+    }, 12500);
+
+    return () => {
+      if (fadeTimer) window.clearTimeout(fadeTimer);
+      if (hideTimer) window.clearTimeout(hideTimer);
+      window.clearTimeout(safetyTimer);
+      if (stopAudioRef.current) {
+        stopAudioRef.current();
+        stopAudioRef.current = null;
+      }
+    };
+  }, [entrepreneur.id, entrepreneur.soundTheme, spokenGreetingText]);
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!isMuted) {
+      setIsMuted(true);
+      setIsAudioPlaying(false);
+      if (stopAudioRef.current) {
+        stopAudioRef.current();
+        stopAudioRef.current = null;
+      }
+    } else {
+      setIsMuted(false);
+      setIsAudioPlaying(true);
+      stopAudioRef.current = playEntrepreneurWelcomeExperience({
+        entrepreneurId: entrepreneur.id,
+        spokenText: spokenGreetingText,
+        theme: entrepreneur.soundTheme || 'breeze',
+        onVoiceEnded: () => {
+          setIsAudioPlaying(false);
+          stopAudioRef.current = null;
+        },
+      });
+    }
+  };
 
   // Lock background page scroll while profile detail sheet is open
   useEffect(() => {
@@ -167,16 +261,118 @@ export default function ProfileDetails({ entrepreneur, onClose, onAddReview }: P
             {entrepreneur.businessName}
           </span>
 
-          <button
-            onClick={onClose}
-            type="button"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-white/10 text-white transition cursor-pointer shrink-0"
-            title={t('profile.close')}
-            aria-label={t('profile.close')}
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1 shrink-0">
+            {(isAudioPlaying || isMuted) && (
+              <button
+                onClick={toggleMute}
+                type="button"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-white/10 text-[#f5ddd3] transition cursor-pointer"
+                aria-label={isMuted ? t('profile.unmuteSound') : t('profile.muteSound')}
+                title={isMuted ? t('profile.unmuteSound') : t('profile.muteSound')}
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#f45f44]" />}
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              type="button"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-white/10 text-white transition cursor-pointer shrink-0"
+              title={t('profile.close')}
+              aria-label={t('profile.close')}
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
+
+        {/* Brief Atmospheric Welcome Curtain before revealing profile details */}
+        {showWelcome && (
+          <div
+            onClick={dismissWelcome}
+            className={`absolute inset-0 z-30 flex flex-col items-center justify-center p-6 sm:p-10 text-center transition-opacity duration-300 cursor-pointer overflow-hidden ${
+              isWelcomeFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
+          >
+            {/* Soft blurred photographic ambiance backdrop */}
+            <img
+              src={entrepreneur.coverImage}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover scale-105 blur-md opacity-45"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#2a1d1b]/92 via-[#3d2c29]/88 to-[#1f1412]/94" />
+
+            {/* Top right audio & close controls */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex items-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-[#f5ddd3] border border-white/15 transition cursor-pointer"
+                aria-label={isMuted ? t('profile.unmuteSound') : t('profile.muteSound')}
+                title={isMuted ? t('profile.unmuteSound') : t('profile.muteSound')}
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#f45f44]" />}
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer"
+                aria-label={t('profile.close')}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Welcome Card Content */}
+            <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center space-y-5 animate-fadeIn">
+              {/* Framed Portrait */}
+              <div className="relative">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-2 border-[#e9c8bc]/70 shadow-2xl bg-[#3d2c29]">
+                  <img
+                    src={entrepreneur.avatar}
+                    alt={entrepreneur.name}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover ${entrepreneur.avatarPos || 'object-top'}`}
+                  />
+                </div>
+              </div>
+
+              {/* Category Kicker */}
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e9c8bc]">
+                {translateCategory(entrepreneur.category)}
+              </p>
+
+              {/* Main Welcome Headline */}
+              <h2 className="font-sans font-extrabold text-2xl sm:text-4xl text-white leading-tight tracking-tight text-balance">
+                {entrepreneur.welcomeTitle || `${t('profile.welcomePrefix')} ${entrepreneur.businessName}`}
+              </h2>
+
+              {/* Brief Entrepreneur Heartfelt Summary */}
+              <p className="text-sm sm:text-base text-[#f5ddd3] font-light leading-relaxed max-w-md text-balance">
+                {entrepreneur.welcomeQuote || entrepreneur.description}
+              </p>
+
+              {/* Quick Enter CTA */}
+              <div className="pt-2 flex flex-col items-center gap-3">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    dismissWelcome();
+                  }}
+                  className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#f45f44] hover:bg-[#ff6f55] text-white text-xs sm:text-sm font-bold shadow-lg transition cursor-pointer"
+                >
+                  <span>{t('profile.enterProfile')}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Single Unified Scrollable View (Cover + Identity + Sticky Tabs + Full Content) */}
         <div id="pmodal-body" className="flex-1 overflow-y-auto overscroll-contain">

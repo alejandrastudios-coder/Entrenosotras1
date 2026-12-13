@@ -133,6 +133,10 @@ export interface TranslationDictionary {
     recentWorkGallery: string;
     officialLinksTitle: string;
     officialLinksDesc: string;
+    welcomePrefix: string;
+    enterProfile: string;
+    muteSound: string;
+    unmuteSound: string;
   };
   addModal: {
     title: string;
@@ -426,6 +430,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       recentWorkGallery: 'Recent Creations & Behind the Scenes',
       officialLinksTitle: 'Official Websites & Resources',
       officialLinksDesc: 'Visit the official platforms and resources to access programs, methodology, and publications.',
+      welcomePrefix: 'Welcome to',
+      enterProfile: 'Enter profile',
+      muteSound: 'Mute ambient sound',
+      unmuteSound: 'Play ambient sound',
     },
     addModal: {
       title: 'Add My Business',
@@ -733,6 +741,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       recentWorkGallery: 'Galería de Trabajos y Creaciones',
       officialLinksTitle: 'Enlaces Oficiales y Publicaciones',
       officialLinksDesc: 'Accede directamente a los sitios web oficiales, información de programas y libro disponible en Amazon.',
+      welcomePrefix: 'Bienvenidos a',
+      enterProfile: 'Entrar al perfil',
+      muteSound: 'Silenciar sonido',
+      unmuteSound: 'Activar sonido',
     },
     addModal: {
       title: 'Sumar Mi Emprendimiento',
@@ -1040,6 +1052,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       recentWorkGallery: 'हालिया रचनाएँ और गैलरी',
       officialLinksTitle: 'आधिकारिक वेबसाइट और संसाधन',
       officialLinksDesc: 'कार्यक्रमों, कार्यप्रणाली और प्रकाशनों तक पहुँचने के लिए आधिकारिक प्लेटफ़ॉर्म पर जाएँ।',
+      welcomePrefix: 'आपका स्वागत है:',
+      enterProfile: 'प्रोफ़ाइल देखें',
+      muteSound: 'ध्वनि बंद करें',
+      unmuteSound: 'ध्वनि चालू करें',
     },
     addModal: {
       title: 'मेरा व्यवसाय जोड़ें',
@@ -1347,6 +1363,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       recentWorkGallery: 'Galleria delle Creazioni Recenti',
       officialLinksTitle: 'Siti Ufficiali e Risorse',
       officialLinksDesc: 'Visita le piattaforme ufficiali per accedere a programmi, metodologia e pubblicazioni.',
+      welcomePrefix: 'Benvenuti in',
+      enterProfile: 'Entra nel profilo',
+      muteSound: 'Disattiva audio',
+      unmuteSound: 'Attiva audio',
     },
     addModal: {
       title: 'Aggiungi la Mia Attività',
@@ -1654,6 +1674,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       recentWorkGallery: 'Galeria de Criações Recentes',
       officialLinksTitle: 'Links Oficiais e Recursos',
       officialLinksDesc: 'Acesse diretamente os sites oficiais, informações sobre programas e publicações.',
+      welcomePrefix: 'Boas-vindas a',
+      enterProfile: 'Entrar no perfil',
+      muteSound: 'Silenciar som',
+      unmuteSound: 'Ativar som',
     },
     addModal: {
       title: 'Cadastrar Meu Negócio',
@@ -1961,6 +1985,10 @@ export const translations: Record<Language, TranslationDictionary> = {
       recentWorkGallery: 'Galerie de Créations Récentes',
       officialLinksTitle: 'Sites Officiels et Ressources',
       officialLinksDesc: 'Consultez les plateformes officielles pour accéder aux programmes, à la méthodologie et aux publications.',
+      welcomePrefix: 'Bienvenue chez',
+      enterProfile: 'Voir le profil',
+      muteSound: 'Couper le son',
+      unmuteSound: 'Activer le son',
     },
     addModal: {
       title: 'Inscrire Mon Entreprise',
