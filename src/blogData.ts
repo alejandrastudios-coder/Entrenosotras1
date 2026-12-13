@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { LOCAL_IMAGES } from './assets/localImages';
+
 export interface BlogComment {
   id: string;
   author: string;
@@ -75,10 +77,10 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     category: 'Crecimiento personal',
     authorName: 'Alejandra Méndez',
     authorRole: 'Fundadora & Creadora del Método R.I.S.E.',
-    authorAvatar: 'https://i.ibb.co/1fQwBH1c/Screenshot-2026-06-24-163407.png',
+    authorAvatar: LOCAL_IMAGES.alejandraPortrait,
     date: '5 de Agosto, 2026',
     readTime: '5 min',
-    featuredImage: 'https://i.ibb.co/35zYgM5D/Improve-image-details-2-K-202608051350.jpg',
+    featuredImage: LOCAL_IMAGES.community,
     imagePos: 'object-[center_20%]',
     isFeatured: true,
     tags: ['Método RISE', 'Desarrollo Personal', 'Liderazgo', 'Crecimiento', 'Metas'],
@@ -115,10 +117,10 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     category: 'Belleza',
     authorName: 'Alejandra Méndez',
     authorRole: 'Fundadora & Estilista Líder',
-    authorAvatar: 'https://i.ibb.co/1fQwBH1c/Screenshot-2026-06-24-163407.png',
+    authorAvatar: LOCAL_IMAGES.alejandraPortrait,
     date: '20 de Julio, 2026',
     readTime: '3 min',
-    featuredImage: 'https://i.ibb.co/9mykSwvD/morena-iluminada-despues.jpg',
+    featuredImage: LOCAL_IMAGES.hairBalayage,
     isFeatured: true,
     tags: ['Belleza', 'Cuidado Capilar', 'Estilismo', 'Balayage', 'Morena Iluminada', 'Salud Capilar'],
     reactions: {

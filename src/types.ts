@@ -12,6 +12,8 @@ export interface Product {
   beforeImage?: string;
   afterImage?: string;
   tag?: string;
+  actionUrl?: string;
+  actionLabel?: string;
 }
 
 export interface Review {
@@ -47,6 +49,10 @@ export interface Entrepreneur {
   phone: string;
   instagram: string;
   email: string;
+  slogan?: string;
+  catalogUrl?: string;
+  externalLinks?: { label: string; url: string }[];
+  galleryImages?: { src: string; alt: string }[];
   products: Product[];
   status: 'online' | 'offline';
   isPremium?: boolean;
@@ -88,11 +94,13 @@ export interface SpecialOffer {
 export const CATEGORIES = [
   'Todos',
   'Estilista & Estética',
+  'Impresión & Personalización',
   'Gastronomía',
   'Organización de Eventos',
   'Pastelería',
   'Veterinaria',
   'Aromaterapia & Bienestar',
+  'Educación & Mentoría',
   'Realtor',
   'Moda & Accesorios',
   'Seguros & Financieros',

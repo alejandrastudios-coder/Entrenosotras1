@@ -22,16 +22,19 @@ import CommunityResourcesSection from './components/CommunityResourcesSection';
 import ContactPage from './components/ContactPage';
 import { INITIAL_ENTREPRENEURS } from './data';
 import { Entrepreneur, Review, CATEGORIES } from './types';
+import { useLanguage } from './i18n/LanguageContext';
+import { LOCAL_IMAGES } from './assets/localImages';
 
 export default function App() {
+  const { t } = useLanguage();
   // Navigation View State
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [selectedBlogArticleId, setSelectedBlogArticleId] = useState<string | null>(null);
 
-  // Directory State with LocalStorage persistence & cleanup for test profiles
+  // Directory State with LocalStorage persistence & cleanup for fresh review records
   const [entrepreneurs, setEntrepreneurs] = useState<Entrepreneur[]>(() => {
     try {
-      const saved = localStorage.getItem('entre_nosotras_profiles');
+      const saved = localStorage.getItem('entre_nosotras_profiles_v4') || localStorage.getItem('entre_nosotras_profiles');
       if (saved) {
         const parsed: Entrepreneur[] = JSON.parse(saved);
         const cleaned = parsed.filter(e => 
@@ -39,11 +42,78 @@ export default function App() {
           e.businessName !== '1' && 
           e.id !== '1' &&
           e.id !== 'norely-perez' &&
+          !e.id.startsWith('pending-') &&
+          !e.isPendingConfirm &&
+          e.name !== 'Espacio Reservado' &&
           !e.name.toLowerCase().includes('norely') &&
           !e.businessName.toLowerCase().includes('norely') &&
           !e.name.toLowerCase().includes('1 de barberia') &&
           !e.businessName.toLowerCase().includes('1 de barberia')
-        );
+        ).map(e => {
+          // Filter out any legacy dummy reviews and migrate broken i.ibb.co image URLs
+          const actualReviews = (e.reviews || []).filter(r => !['r-am-1', 'r-am-2', 'r-lp-1', 'r-lp-2', 'r-lp-3'].includes(r.id));
+          const totalRating = actualReviews.reduce((sum, r) => sum + r.rating, 0);
+          const average = actualReviews.length > 0 ? Number((totalRating / actualReviews.length).toFixed(1)) : 0;
+          const freshTemplate = INITIAL_ENTREPRENEURS.find(init => init.id === e.id);
+          const needsImageRefresh =
+            e.avatar?.includes('ibb.co') ||
+            e.coverImage?.includes('ibb.co') ||
+            (e.products || []).some(p =>
+              p.image?.includes('ibb.co') ||
+              p.beforeImage?.includes('ibb.co') ||
+              p.afterImage?.includes('ibb.co')
+            );
+          return {
+            ...e,
+            ...(freshTemplate && e.id === 'alejandra-mendez' ? {
+              businessName: freshTemplate.businessName,
+              avatar: freshTemplate.avatar,
+              avatarPos: freshTemplate.avatarPos,
+            } : {}),
+            ...(freshTemplate && e.id === 'jeanycake' ? {
+              slogan: freshTemplate.slogan,
+              catalogUrl: freshTemplate.catalogUrl,
+              galleryImages: freshTemplate.galleryImages,
+            } : {}),
+            ...(freshTemplate && e.id === 'aromystic' ? {
+              slogan: freshTemplate.slogan,
+              avatar: freshTemplate.avatar,
+              avatarPos: freshTemplate.avatarPos,
+              coverImage: freshTemplate.coverImage,
+              products: freshTemplate.products,
+              galleryImages: freshTemplate.galleryImages,
+            } : {}),
+            ...(freshTemplate && e.id === 'metodo-rise' ? {
+              slogan: freshTemplate.slogan,
+              avatar: freshTemplate.avatar,
+              avatarPos: freshTemplate.avatarPos,
+              description: freshTemplate.description,
+              fullBio: freshTemplate.fullBio,
+              location: freshTemplate.location,
+              externalLinks: freshTemplate.externalLinks,
+              products: freshTemplate.products,
+              faqs: freshTemplate.faqs,
+            } : {}),
+            ...(needsImageRefresh && freshTemplate ? {
+              avatar: freshTemplate.avatar,
+              coverImage: freshTemplate.coverImage,
+              products: freshTemplate.products,
+            } : {}),
+            reviews: actualReviews,
+            reviewsCount: actualReviews.length,
+            rating: average
+          };
+        });
+
+        // Ensure community members are present in saved state
+        ['lulu-print', 'jeanycake', 'aromystic', 'metodo-rise'].forEach((memberId) => {
+          if (!cleaned.some(e => e.id === memberId)) {
+            const member = INITIAL_ENTREPRENEURS.find(e => e.id === memberId);
+            if (member) {
+              cleaned.push(member);
+            }
+          }
+        });
         return cleaned.length > 0 ? cleaned : INITIAL_ENTREPRENEURS;
       }
     } catch (err) {
@@ -55,7 +125,7 @@ export default function App() {
   // Save to LocalStorage whenever entrepreneurs change
   useEffect(() => {
     try {
-      localStorage.setItem('entre_nosotras_profiles', JSON.stringify(entrepreneurs));
+      localStorage.setItem('entre_nosotras_profiles_v4', JSON.stringify(entrepreneurs));
     } catch (err) {
       console.error('Error saving profiles:', err);
     }
@@ -81,7 +151,7 @@ export default function App() {
       if (e.id === entrepreneurId) {
         const updatedReviews = [newReview, ...e.reviews];
         const totalRating = updatedReviews.reduce((sum, r) => sum + r.rating, 0);
-        const average = totalRating / updatedReviews.length;
+        const average = updatedReviews.length > 0 ? Number((totalRating / updatedReviews.length).toFixed(1)) : 0;
         return {
           ...e,
           reviews: updatedReviews,
@@ -103,6 +173,12 @@ export default function App() {
       e.category === selectedCategory ||
       catLower.includes(selLower) ||
       selLower.includes(catLower) ||
+      (selectedCategory.includes('Impresi') && (
+        catLower.includes('impresi') ||
+        catLower.includes('personaliz') ||
+        catLower.includes('print') ||
+        catLower.includes('textil')
+      )) ||
       (selectedCategory === 'Barbería' && (
         catLower.includes('barber') || 
         e.instagram.toLowerCase().includes('barber') ||
@@ -169,15 +245,16 @@ export default function App() {
                   title="Hero"
                 />
 
-                {/* Logo Superpuesto Proporcional y Responsivo (Sin caja de fondo, 100% opaco para cubrir la mancha en video) */}
+                {/* Logo Oficial Transparente Superpuesto Proporcional y Responsivo (Sin fondo) */}
                 <div 
                   id="hero-overlay-logo"
-                  className="absolute bottom-[3.5%] right-[2.5%] w-[13.5%] min-w-[52px] max-w-[170px] aspect-square z-20 pointer-events-none flex items-center justify-center drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
+                  className="absolute bottom-[3.5%] right-[2.5%] w-[14%] min-w-[60px] max-w-[180px] aspect-[3083/2838] z-20 pointer-events-none flex items-center justify-center drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
                 >
                   <img 
-                    src="https://i.ibb.co/23VcLTbq/Whats-App-Image-2026-07-29-at-9-29-35-PM.jpg" 
+                    src={LOCAL_IMAGES.logo} 
                     alt="Entre Nosotras Logo" 
-                    className="w-full h-full rounded-full object-cover opacity-100 border-2 border-white/50 shadow-2xl bg-[#332422]"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain opacity-100"
                   />
                 </div>
               </div>
@@ -283,52 +360,52 @@ export default function App() {
           
           <div className="space-y-3 md:col-span-1">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#523d39]">
-                <img src="https://i.ibb.co/23VcLTbq/Whats-App-Image-2026-07-29-at-9-29-35-PM.jpg" alt="Logo" className="w-full h-full object-cover" />
+              <div className="w-9 h-9 rounded-lg bg-[#faf8f6] p-1 shrink-0 flex items-center justify-center">
+                <img src={LOCAL_IMAGES.logo} alt="Logo" referrerPolicy="no-referrer" className="w-full h-full object-contain" />
               </div>
               <h3 className="font-sans font-bold text-white text-sm">ENTRE NOSOTRAS</h3>
             </div>
             <p className="text-[#dfbfae] leading-relaxed font-light">
-              Plataforma y comunidad oficial de emprendedoras locales en la Florida Central.
+              {t('footer.brandDesc')}
             </p>
           </div>
 
           <div className="space-y-2">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">Navegación</h4>
+            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">{t('footer.navigation')}</h4>
             <ul className="space-y-1.5 text-[#dfbfae]">
-              <li><button onClick={() => handleSelectTab('home')} className="hover:text-white cursor-pointer">Inicio</button></li>
-              <li><button onClick={() => handleSelectTab('community')} className="hover:text-white cursor-pointer">Comunidad</button></li>
-              <li><button onClick={() => handleSelectTab('directory')} className="hover:text-white cursor-pointer">Directorio</button></li>
-              <li><button onClick={() => handleSelectTab('offers')} className="hover:text-white cursor-pointer">Ofertas Relámpago</button></li>
+              <li><button onClick={() => handleSelectTab('home')} className="hover:text-white cursor-pointer">{t('nav.home')}</button></li>
+              <li><button onClick={() => handleSelectTab('community')} className="hover:text-white cursor-pointer">{t('nav.community')}</button></li>
+              <li><button onClick={() => handleSelectTab('directory')} className="hover:text-white cursor-pointer">{t('nav.directory')}</button></li>
+              <li><button onClick={() => handleSelectTab('offers')} className="hover:text-white cursor-pointer">{t('nav.offers')}</button></li>
             </ul>
           </div>
 
           <div className="space-y-2">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">Secciones</h4>
+            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">{t('footer.sections')}</h4>
             <ul className="space-y-1.5 text-[#dfbfae]">
-              <li><button onClick={() => handleSelectTab('events')} className="hover:text-white cursor-pointer">Eventos & Agenda</button></li>
-              <li><button onClick={() => handleSelectTab('blog')} className="hover:text-white cursor-pointer">Blog Digital</button></li>
-              <li><button onClick={() => handleSelectTab('resources')} className="hover:text-white cursor-pointer">Recursos Comunitarios</button></li>
-              <li><button onClick={() => handleSelectTab('contact')} className="hover:text-white cursor-pointer">Contacto & Atención</button></li>
+              <li><button onClick={() => handleSelectTab('events')} className="hover:text-white cursor-pointer">{t('doorways.events')}</button></li>
+              <li><button onClick={() => handleSelectTab('blog')} className="hover:text-white cursor-pointer">{t('doorways.blog')}</button></li>
+              <li><button onClick={() => handleSelectTab('resources')} className="hover:text-white cursor-pointer">{t('doorways.resources')}</button></li>
+              <li><button onClick={() => handleSelectTab('contact')} className="hover:text-white cursor-pointer">{t('doorways.contact')}</button></li>
             </ul>
           </div>
 
           <div className="space-y-2">
-            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">Contacto Directo</h4>
-            <p className="text-[#dfbfae]">Florida Central (Kissimmee, Orlando, Deltona)</p>
+            <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">{t('footer.directContact')}</h4>
+            <p className="text-[#dfbfae]">{t('footer.location')}</p>
             <p className="text-white font-mono font-bold">+1 (407) 218-1294</p>
             <button
               onClick={() => setAddBusinessOpen(true)}
               className="mt-2 px-4 py-2 bg-[#f45f44] text-white font-bold rounded-xl text-[11px] hover:bg-[#ff6f55] transition cursor-pointer"
             >
-              Sumar Mi Emprendimiento
+              {t('footer.addBusiness')}
             </button>
           </div>
 
         </div>
 
         <div className="max-w-7xl mx-auto pt-8 mt-8 border-t border-[#523d39] text-center text-[10px] text-[#dfbfae] font-mono">
-          © {new Date().getFullYear()} Entre Nosotras. Todos los derechos reservados.
+          © {new Date().getFullYear()} Entre Nosotras. {t('footer.rightsReserved')}
         </div>
       </footer>
 

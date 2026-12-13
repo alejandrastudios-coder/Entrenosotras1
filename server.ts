@@ -29,13 +29,43 @@ const FALLBACK_RESPONSES: Record<string, { welcome: string; products: string; sh
     ]
   },
   'alejandra-mendez': {
-    welcome: "¡Hola! Bienvenida a Méndez Hair & Beauty ✨ Soy Alejandra Méndez. ¿Qué servicio te gustaría realizarte hoy?",
+    welcome: "¡Hola! Bienvenida a Alejandrastudios ✨ Soy Alejandra Méndez. ¿Qué servicio te gustaría realizarte hoy?",
     products: "Me especializo en Balayage y reflejos de autor ($150), tratamiento de reconstrucción profunda capilar ($65) y corte de cabello estilizado ($45). ¿Diseñamos tu nuevo look?",
     shipping: "Mi salón de atención exclusiva y personalizada se encuentra ubicado en Lake Nona, Florida. Escribime para darte la dirección exacta.",
     general: [
       "Trabajo únicamente con productos premium de alta gama profesional libres de formol.",
       "Podemos coordinar un turno de diagnóstico gratuito para evaluar la salud de tu melena.",
       "Te espero en Lake Nona para brindarte una experiencia relajante de salón de belleza."
+    ]
+  },
+  'jeanycake': {
+    welcome: "¡Hola! Qué gusto recibirte en Jeanycake 🍰 Soy Jean Yuret Tovar. Yo no solo horneo postres… ¡Endulzo memorias! ¿Buscas un pastel personalizado, Caserinhos, Festival de Porciones o información sobre formación CAPAS?",
+    products: "Elaboramos pasteles artesanales para bodas y celebraciones, Caserinhos con presentación especial, Festival de Porciones, regalos corporativos y formación con nuestro método CAPAS. Puedes ver todos los sabores y precios actualizados en nuestro catálogo oficial.",
+    shipping: "Desarrollamos nuestra repostería artesanal en Orlando, Florida. Escríbenos por WhatsApp al +1 (786) 672-8320 para coordinar tu pedido personalizado.",
+    general: [
+      "En nuestro Linktree oficial tienes acceso directo al catálogo completo, precios actualizados y todas nuestras redes.",
+      "Los Caserinhos y nuestro Festival de Porciones son ideales para regalar, agradecer y compartir en familia o en eventos corporativos.",
+      "Si te apasiona la repostería, pregunta por CAPAS, mi método educativo diseñado para impulsar a otras mujeres emprendedoras."
+    ]
+  },
+  'aromystic': {
+    welcome: "¡Hola! Bienvenida a Aromystic · Natural and essential 🕯️ Soy Alexi Bula. ¿Te gustaría conocer nuestras velas artesanales de soya, jabones hechos a mano o talleres creativos?",
+    products: "Creamos velas 100% cera de soya (10 oz / 280 g), sets de velas florales esculpidas, jabones artesanales, frascos decorativos y talleres creativos para cumpleaños, eventos corporativos y cooperación con entidades.",
+    shipping: "Desarrollamos Aromystic en Orlando, Florida. Escríbenos por WhatsApp al +1 (407) 256-7877 o por Instagram @aro.mystic para coordinar pedidos o talleres.",
+    general: [
+      "Realizamos talleres creativos para toda ocasión: cumpleaños, eventos corporativos y cooperación con entidades.",
+      "Nuestras velas están elaboradas con cera de soya 100% natural, pensadas para despertar emociones y conectar con el bienestar.",
+      "Contáctanos directo por WhatsApp al (407) 256-7877 para diseñarte una propuesta personalizada."
+    ]
+  },
+  'metodo-rise': {
+    welcome: "¡Hola! Bienvenida al Método R.I.S.E. by Alejandra Méndez ✨ No es suerte, es método. ¿Te gustaría consultar sobre mentorías, masterclasses, desarrollo de marca o el libro disponible en Amazon?",
+    products: "Ofrecemos mentorías profesionales y empresariales, masterclasses y talleres, posicionamiento de marca personal, IA aplicada a los negocios, educación financiera, formación para la industria de la belleza y el libro «No es suerte, es método».",
+    shipping: "Atendemos en modalidad presencial desde Orlando, Florida, y en modalidad virtual con alcance internacional. Visita metodorise.vercel.app o escríbenos al +1 (786) 961-8458.",
+    general: [
+      "El Método R.I.S.E. se basa en cuatro pilares: Reconocer, Identificar, Sistematizar y Expandir.",
+      "Puedes conocer más en metodorise.vercel.app, alejandrastudios.com o adquirir el libro «No es suerte, es método» en Amazon.",
+      "Escríbenos por WhatsApp al +1 (786) 961-8458 para coordinar una mentoría o conferencia presencial o virtual."
     ]
   }
 };

@@ -6,6 +6,7 @@
 import React from 'react';
 import { MapPin, MessageCircle, ArrowUpRight, Star } from 'lucide-react';
 import { Entrepreneur } from '../types';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface EntrepreneurCardProps {
   key?: string;
@@ -14,109 +15,107 @@ interface EntrepreneurCardProps {
 }
 
 export default function EntrepreneurCard({ entrepreneur, onOpenDetails }: EntrepreneurCardProps) {
+  const { t, translateCategory } = useLanguage();
   const cleanPhone = entrepreneur.phone.replace(/[^\d]/g, '');
   const messageText = `¡Hola, ${entrepreneur.name}! 👋\n\nTe escribo desde la plataforma de la comunidad *Entre Nosotras*. Vi tu perfil de *${entrepreneur.businessName}* (${entrepreneur.category}) y me interesó muchísimo tu trabajo.\n\nMe gustaría consultar disponibilidad de turnos, conocer más sobre tus servicios y cómo coordinar una cita.\n\n¡Muchas gracias! 😊`;
   const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageText)}`;
 
   return (
-    <div 
+    <article
       id={`card-${entrepreneur.id}`}
-      className="group relative flex flex-col bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+      onClick={() => onOpenDetails(entrepreneur.id)}
+      className="group relative flex flex-col bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-[#f45f44]/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
     >
-      {/* Category Banner pill & Cover Image */}
-      <div id={`cover-wrapper-${entrepreneur.id}`} className="relative h-32 text-white bg-slate-100 overflow-hidden">
-        <img 
-          src={entrepreneur.coverImage} 
+      {/* Cover Banner */}
+      <div id={`cover-wrapper-${entrepreneur.id}`} className="relative h-36 sm:h-40 bg-[#2a1d1b] overflow-hidden">
+        <img
+          src={entrepreneur.coverImage}
           alt={`Banner de ${entrepreneur.businessName}`}
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <div id={`overlay-${entrepreneur.id}`} className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
-        
-        {/* Category Badge */}
-        <span 
-          id={`category-badge-${entrepreneur.id}`}
-          className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold tracking-wider text-white uppercase bg-black/60 backdrop-blur-md rounded-full border border-white/20"
-        >
-          {entrepreneur.category}
-        </span>
+        <div id={`overlay-${entrepreneur.id}`} className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
 
-        {/* Status Indicator */}
-        <span 
+        {/* Quiet status readout in top-right */}
+        <span
           id={`status-badge-${entrepreneur.id}`}
-          className={`absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 text-[9px] font-bold uppercase rounded-full tracking-wider ${
+          className={`absolute top-3 right-3 px-2.5 py-1 text-[11px] font-semibold rounded-md backdrop-blur-md ${
             entrepreneur.isPendingConfirm
-              ? 'bg-amber-500/90 text-white shadow-xs'
-              : entrepreneur.status === 'online' 
-                ? 'bg-green-500/90 text-white' 
-                : 'bg-gray-700/80 text-gray-200'
+              ? 'bg-amber-900/85 text-amber-100'
+              : entrepreneur.status === 'online'
+                ? 'bg-emerald-950/75 text-emerald-100'
+                : 'bg-black/65 text-gray-200'
           }`}
         >
-          <span className={`w-1.5 h-1.5 rounded-full ${
-            entrepreneur.isPendingConfirm 
-              ? 'bg-amber-200 animate-ping' 
-              : entrepreneur.status === 'online' 
-                ? 'bg-white animate-pulse' 
-                : 'bg-gray-400'
-          }`} />
-          {entrepreneur.isPendingConfirm ? (entrepreneur.pendingStatusLabel || 'En espera por confirmar') : (entrepreneur.status === 'online' ? 'Activa' : 'Desconectada')}
+          {entrepreneur.isPendingConfirm
+            ? (entrepreneur.pendingStatusLabel || t('card.pendingConfirm'))
+            : (entrepreneur.status === 'online' ? t('card.active') : t('card.offline'))}
         </span>
       </div>
 
-      {/* Profile Avatar overlapping */}
+      {/* Avatar & Rating Row */}
       <div id={`avatar-overlapping-${entrepreneur.id}`} className="relative px-5 pt-0 pb-3 flex justify-between items-end">
         <div className="-mt-10 relative">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white">
-            <img 
-              src={entrepreneur.avatar} 
-              alt={entrepreneur.name} 
+          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white">
+            <img
+              src={entrepreneur.avatar}
+              alt={entrepreneur.name}
               referrerPolicy="no-referrer"
               className={`w-full h-full object-cover ${entrepreneur.avatarPos || 'object-top'}`}
             />
           </div>
         </div>
 
-        {/* Rating Stars or Pending Tag */}
+        {/* Clean Unboxed Tabular Rating Readout */}
         {entrepreneur.isPendingConfirm ? (
-          <div id={`ratings-wrapper-${entrepreneur.id}`} className="flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200/60 uppercase tracking-wider">
-            <span>En Selección</span>
+          <div id={`ratings-wrapper-${entrepreneur.id}`} className="text-xs font-semibold text-amber-800 pb-1">
+            {t('card.inSelection')}
           </div>
         ) : (
-          <div id={`ratings-wrapper-${entrepreneur.id}`} className="flex items-center gap-1 text-xs font-semibold text-gray-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-100/50">
-            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            <span>{entrepreneur.rating.toFixed(1)}</span>
+          <div
+            id={`ratings-wrapper-${entrepreneur.id}`}
+            className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 pb-1 tabular-nums"
+            title={entrepreneur.reviewsCount === 0 ? t('card.noReviews') : undefined}
+          >
+            <Star className={`w-4 h-4 ${entrepreneur.reviewsCount > 0 ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
+            <span>{entrepreneur.reviewsCount > 0 ? entrepreneur.rating.toFixed(1) : '0.0'}</span>
             <span className="text-gray-400 font-normal">({entrepreneur.reviewsCount})</span>
           </div>
         )}
       </div>
 
       {/* Main Content Info */}
-      <div id={`main-info-${entrepreneur.id}`} className="px-5 pb-5 flex-1 flex flex-col justify-between">
+      <div id={`main-info-${entrepreneur.id}`} className="px-5 pb-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
-          {/* Names */}
+          {/* Unboxed Category Kicker */}
+          <p className="text-xs font-semibold text-[#f45f44] tracking-wide">
+            {translateCategory(entrepreneur.category)}
+          </p>
+
+          {/* Business Name & Owner */}
           <div>
-            <h3 className="font-sans font-bold text-gray-900 text-base leading-snug group-hover:text-[#f45f44] transition-colors">
+            <h3 className="font-sans font-extrabold text-gray-900 text-lg leading-snug group-hover:text-[#f45f44] transition-colors">
               {entrepreneur.businessName}
             </h3>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">
-              Por {entrepreneur.name}
+            <p className="text-xs text-gray-500 font-medium mt-0.5">
+              {t('card.by')} {entrepreneur.name}
             </p>
           </div>
 
           {/* Location */}
-          <div className="flex items-center gap-1 text-xs text-gray-500 font-medium">
+          <div className="flex items-center gap-1.5 text-xs text-gray-600 font-medium pt-0.5">
             <MapPin className="w-3.5 h-3.5 text-[#f45f44] shrink-0" />
             <span className="truncate">{entrepreneur.location}</span>
           </div>
 
           {/* Business Pitch Description */}
-          <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed pt-1">
+          <p className="text-sm text-gray-600 line-clamp-2 leading-relaxed pt-1">
             {entrepreneur.description}
           </p>
         </div>
 
-        {/* Action Buttons Footer */}
-        <div id={`actions-footer-${entrepreneur.id}`} className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-50">
+        {/* Action Buttons Footer (44px accessible touch targets, single-line) */}
+        <div id={`actions-footer-${entrepreneur.id}`} className="grid grid-cols-2 gap-2.5 pt-3 border-t border-gray-100">
           <a
             id={`btn-chat-${entrepreneur.id}`}
             href={waUrl}
@@ -125,23 +124,26 @@ export default function EntrepreneurCard({ entrepreneur, onOpenDetails }: Entrep
             onClick={(e) => {
               e.stopPropagation();
             }}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded-xl transition duration-200"
+            className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition duration-200 whitespace-nowrap"
           >
-            <MessageCircle className="w-3.5 h-3.5 text-white" />
-            WhatsApp
+            <MessageCircle className="w-4 h-4 text-white shrink-0" />
+            <span>{t('card.chatWhatsapp')}</span>
           </a>
 
           <button
             id={`btn-details-${entrepreneur.id}`}
-            onClick={() => onOpenDetails(entrepreneur.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetails(entrepreneur.id);
+            }}
             type="button"
-            className="flex items-center justify-center gap-1 px-3 py-2 text-xs font-bold text-gray-700 bg-orange-50 hover:bg-orange-100 rounded-xl transition-all"
+            className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#faf0ec] bg-[#3d2c29] hover:bg-[#523d39] rounded-xl transition-all cursor-pointer whitespace-nowrap"
           >
-            Conocer
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>{t('card.knowMore')}</span>
+            <ArrowUpRight className="w-4 h-4 text-[#f45f44] shrink-0" />
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

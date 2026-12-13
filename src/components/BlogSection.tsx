@@ -5,10 +5,11 @@
 
 import React, { useState } from 'react';
 import { 
-  BookOpen, Search, Sparkles, Heart, Flame, ThumbsUp, Lightbulb, 
+  BookOpen, Search, Heart, Flame, ThumbsUp, Lightbulb, 
   MessageSquare, MessageCircle, Share2, Clock, Calendar, ArrowLeft, ArrowRight, X, Send, Check
 } from 'lucide-react';
 import { BLOG_CATEGORIES, INITIAL_BLOG_POSTS, BlogPost, BlogComment } from '../blogData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface BlogSectionProps {
   onBackToHome?: () => void;
@@ -16,6 +17,7 @@ interface BlogSectionProps {
 }
 
 export default function BlogSection({ onBackToHome, selectedArticleId }: BlogSectionProps) {
+  const { t } = useLanguage();
   const [posts, setPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -134,7 +136,7 @@ export default function BlogSection({ onBackToHome, selectedArticleId }: BlogSec
               onClick={onBackToHome}
               className="inline-flex items-center gap-1 text-[#f45f44] hover:underline font-sans font-bold cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Inicio
+              <ArrowLeft className="w-3.5 h-3.5" /> {t('common.home')}
             </button>
           )}
           <span>/</span>
@@ -145,7 +147,7 @@ export default function BlogSection({ onBackToHome, selectedArticleId }: BlogSec
             }}
             className="text-[#3d2c29] font-bold hover:underline cursor-pointer"
           >
-            Blog Revista Entre Nosotras
+            {t('blogPage.breadcrumbs')}
           </button>
           {activePost && (
             <>
@@ -433,15 +435,15 @@ export default function BlogSection({ onBackToHome, selectedArticleId }: BlogSec
             <div className="relative z-10 max-w-3xl space-y-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase text-[#e9c8bc] bg-white/10 tracking-widest">
                 <BookOpen className="w-3.5 h-3.5 text-[#f45f44]" />
-                Edición Digital & Comunidad
+                {t('blogPage.badge')}
               </span>
 
               <h2 className="font-sans font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
-                Historias, Formación y Sabiduría Emprendedora
+                {t('blogPage.title')}
               </h2>
 
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
-                Un espacio editorial donde compartimos estrategias de negocio, belleza, salud, finanzas y vivencias de la red. Aprende, inspírate y conecta con otras mujeres creadoras.
+                {t('blogPage.subtitle')}
               </p>
 
               {/* Search bar inside header */}
@@ -547,13 +549,14 @@ export default function BlogSection({ onBackToHome, selectedArticleId }: BlogSec
                         src={post.authorAvatar} 
                         alt={post.authorName} 
                         loading="lazy"
+                        referrerPolicy="no-referrer"
                         className="w-6 h-6 rounded-full object-cover border border-gray-200"
                       />
                       <span className="text-xs font-semibold text-gray-700 truncate max-w-[120px]">{post.authorName}</span>
                     </div>
 
                     <span className="font-bold text-[#f45f44] text-xs inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                      Leer artículo <ArrowRight className="w-3.5 h-3.5" />
+                      {t('blogPage.readArticle')} <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </article>

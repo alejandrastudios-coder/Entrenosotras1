@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Entrepreneur, CATEGORIES } from '../types';
 import EntrepreneurCard from './EntrepreneurCard';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface DirectoryPageProps {
   entrepreneurs: Entrepreneur[];
@@ -25,6 +26,18 @@ export default function DirectoryPage({
 }: DirectoryPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const { t, translateCategory } = useLanguage();
+
+  const availableCategories = React.useMemo(() => {
+    const active = new Set(entrepreneurs.map(e => e.category));
+    const ordered = CATEGORIES.filter(cat => cat === 'Todos' || active.has(cat));
+    entrepreneurs.forEach(e => {
+      if (!ordered.includes(e.category as typeof CATEGORIES[number])) {
+        ordered.push(e.category as typeof CATEGORIES[number]);
+      }
+    });
+    return ordered;
+  }, [entrepreneurs]);
 
   const filteredEntrepreneurs = entrepreneurs.filter(e => {
     const catLower = e.category.toLowerCase();
@@ -35,6 +48,12 @@ export default function DirectoryPage({
       e.category === selectedCategory ||
       catLower.includes(selLower) ||
       selLower.includes(catLower) ||
+      (selectedCategory.includes('Impresi') && (
+        catLower.includes('impresi') || 
+        catLower.includes('personaliz') ||
+        catLower.includes('print') ||
+        catLower.includes('textil')
+      )) ||
       (selectedCategory === 'Barbería' && (
         catLower.includes('barber') || 
         e.instagram.toLowerCase().includes('barber') ||
@@ -70,15 +89,15 @@ export default function DirectoryPage({
               onClick={onBackToHome}
               className="inline-flex items-center gap-1 text-[#f45f44] hover:underline font-sans font-bold cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Inicio
+              <ArrowLeft className="w-3.5 h-3.5" /> {t('nav.home')}
             </button>
           )}
           <span>/</span>
-          <span className="text-[#3d2c29] font-bold">Directorio de Emprendimientos</span>
+          <span className="text-[#3d2c29] font-bold">{t('directory.breadcrumbs')}</span>
         </div>
 
         <span className="bg-[#3d2c29] text-[#e9c8bc] px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
-          {entrepreneurs.length} Negocios Verificados
+          {entrepreneurs.length} {t('directory.verifiedBusinesses')}
         </span>
       </nav>
 
@@ -86,13 +105,13 @@ export default function DirectoryPage({
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-[#f45f44] bg-[#f45f44]/10">
           <Store className="w-3.5 h-3.5" />
-          Comercio Local Femenino
+          {t('directory.badge')}
         </span>
         <h1 className="font-sans font-extrabold text-2xl sm:text-4xl text-[#3d2c29] tracking-tight">
-          Directorio Oficial de Emprendedoras
+          {t('directory.title')}
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 font-light">
-          Encuentra especialistas, servicios de belleza, gastronomía, modas y asesorías recomendadas por la comunidad Entre Nosotras.
+          {t('directory.subtitle')}
         </p>
       </div>
 
@@ -109,7 +128,7 @@ export default function DirectoryPage({
               type="text" 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar por nombre, servicio, producto (ej: 'serum', 'barbería'), ciudad..." 
+              placeholder={t('directory.searchPlaceholder')}
               className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
             />
             {searchQuery && (
@@ -127,7 +146,7 @@ export default function DirectoryPage({
           <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none shrink-0 select-none">
             <SlidersHorizontal className="w-4 h-4 text-gray-400 shrink-0 hidden sm:block" />
             <div className="flex gap-2">
-              {CATEGORIES.map((cat) => (
+              {availableCategories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
@@ -138,7 +157,7 @@ export default function DirectoryPage({
                       : 'bg-gray-50 text-gray-500 hover:bg-gray-100/80 hover:text-gray-800'
                   }`}
                 >
-                  {cat}
+                  {translateCategory(cat)}
                 </button>
               ))}
             </div>
@@ -148,7 +167,7 @@ export default function DirectoryPage({
 
         {searchQuery && (
           <div className="text-xs text-gray-500 font-medium">
-            Resultados para: <span className="text-[#f45f44] font-bold">"{searchQuery}"</span> en categoría {selectedCategory}. Mostrando {filteredEntrepreneurs.length} proyectos.
+            {t('directory.resultsFor')}: <span className="text-[#f45f44] font-bold">"{searchQuery}"</span> {t('directory.categoryIn')} {translateCategory(selectedCategory)}. {t('directory.showingCount', { count: filteredEntrepreneurs.length })}
           </div>
         )}
       </div>
@@ -160,9 +179,9 @@ export default function DirectoryPage({
             <Search className="w-6 h-6" />
           </div>
           <div>
-            <p className="font-sans font-bold text-gray-800 text-sm">No encontramos proyectos que coincidan</p>
+            <p className="font-sans font-bold text-gray-800 text-sm">{t('directory.noResultsTitle')}</p>
             <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto leading-relaxed">
-              Prueba cambiando el término de búsqueda o seleccionando "Todos" en la categoría.
+              {t('directory.noResultsDesc')}
             </p>
           </div>
           <button
@@ -170,11 +189,17 @@ export default function DirectoryPage({
             type="button"
             className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#3d2c29] hover:bg-[#523d39] transition-all cursor-pointer"
           >
-            Restablecer Filtros
+            {t('directory.resetFilters')}
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className={`grid gap-6 ${
+          filteredEntrepreneurs.length <= 2 
+            ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto' 
+            : filteredEntrepreneurs.length === 3 
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' 
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+        }`}>
           {filteredEntrepreneurs.map((ent) => (
             <EntrepreneurCard 
               key={ent.id}
@@ -189,10 +214,10 @@ export default function DirectoryPage({
       <div className="bg-[#faf0ec] border border-[#f8d7ce] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
           <h3 className="font-sans font-bold text-lg text-[#3d2c29]">
-            ¿Tienes un emprendimiento o prestas servicios en Florida?
+            {t('directory.ctaTitle')}
           </h3>
           <p className="text-xs text-gray-600 font-light">
-            Únete a nuestro directorio oficial y conecta con cientos de clientes de la comunidad.
+            {t('directory.ctaDesc')}
           </p>
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -206,14 +231,14 @@ export default function DirectoryPage({
               className="px-5 py-3 bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-bold text-xs rounded-full shadow-sm transition whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5"
             >
               <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
-              <span>Regresar al Inicio</span>
+              <span>{t('directory.backToHome')}</span>
             </button>
           )}
           <button
             onClick={onAddBusinessClick}
             className="px-6 py-3 bg-[#f45f44] hover:bg-[#ff6f55] text-white font-bold text-xs rounded-full shadow-md transition whitespace-nowrap cursor-pointer shrink-0"
           >
-            Sumar Mi Emprendimiento
+            {t('directory.addBusinessBtn')}
           </button>
         </div>
       </div>
@@ -221,3 +246,4 @@ export default function DirectoryPage({
     </div>
   );
 }
+

@@ -8,6 +8,7 @@ import {
   Target, Eye, HeartHandshake, Zap, Sparkles, Globe, 
   Users, Award, ArrowUpRight, MessageCircle, ShieldCheck
 } from 'lucide-react';
+import { LOCAL_IMAGES } from '../assets/localImages';
 
 interface AboutUsSectionProps {
   onOpenEntrepreneurProfile?: (id: string) => void;
@@ -55,7 +56,7 @@ export default function AboutUsSection({ onOpenEntrepreneurProfile }: AboutUsSec
       name: 'Alejandra Méndez',
       role: 'CEO & Fundadora',
       bio: 'Alejandra Méndez es fundadora y presidenta de Entre Nosotras Mujeres de Élite, empresaria, conferencista internacional y especialista en belleza profesional con más de 25 años de experiencia. Como CEO de MA Fashion LLC y creadora del Método R.I.S.E., dedica su labor a impulsar el crecimiento personal, profesional y empresarial de las mujeres, promoviendo el liderazgo, la capacitación y las conexiones que generan impacto.',
-      avatar: 'https://i.ibb.co/1fQwBH1c/Screenshot-2026-06-24-163407.png',
+      avatar: LOCAL_IMAGES.alejandraPortrait,
       imagePos: 'object-[center_12%]',
       badge: 'Presidencia & CEO',
       profileId: 'alejandra-mendez',
@@ -66,7 +67,8 @@ export default function AboutUsSection({ onOpenEntrepreneurProfile }: AboutUsSec
       name: 'Luisana Muñoz',
       role: 'Directora de Marketing Digital & Comunicación Estratégica',
       bio: 'Luisana Méndez es Directora de Marketing Digital y Comunicación Estratégica de Entre Nosotras Mujeres de Élite. Especialista en marketing digital, lidera el desarrollo de estrategias de contenido, posicionamiento y crecimiento de la comunidad, impulsando la conexión entre mujeres emprendedoras y empresarias a través de la innovación y la comunicación efectiva.',
-      avatar: 'https://i.ibb.co/2Y8SJ9vK/Whats-App-Image-2025-12-12-at-10-20-03-PM.jpg',
+      avatar: '',
+      initials: 'LM',
       imagePos: 'object-[center_15%]',
       badge: 'Marketing & Estrategia',
       phoneFormatted: '+1 (689) 255-7265',
@@ -79,11 +81,12 @@ export default function AboutUsSection({ onOpenEntrepreneurProfile }: AboutUsSec
       
       {/* Header Banner */}
       <div className="text-center max-w-3xl mx-auto space-y-4 px-4 flex flex-col items-center">
-        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shadow-lg border-2 border-[#f8d7ce] bg-white p-1 transition-transform hover:scale-105 duration-300">
+        <div className="w-28 sm:w-32 aspect-[3083/2838] flex items-center justify-center transition-transform hover:scale-105 duration-300">
           <img 
-            src="https://i.ibb.co/23VcLTbq/Whats-App-Image-2026-07-29-at-9-29-35-PM.jpg" 
+            src={LOCAL_IMAGES.logo} 
             alt="Entre Nosotras Logo Oficial" 
-            className="w-full h-full object-cover rounded-xl"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-contain"
           />
         </div>
 
@@ -246,11 +249,24 @@ export default function AboutUsSection({ onOpenEntrepreneurProfile }: AboutUsSec
             >
               {/* Photo Frame focused on face */}
               <div className="relative shrink-0 mx-auto sm:mx-0 w-32 h-36 sm:w-36 sm:h-44 rounded-2xl overflow-hidden border-2 border-white shadow-md bg-gray-100">
-                <img 
-                  src={leader.avatar} 
-                  alt={leader.name}
-                  className={`w-full h-full object-cover ${leader.imagePos} group-hover:scale-105 transition-transform duration-300`} 
-                />
+                {leader.avatar ? (
+                  <img 
+                    src={leader.avatar} 
+                    alt={leader.name}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover ${leader.imagePos} group-hover:scale-105 transition-transform duration-300`} 
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-[#3d2c29] via-[#523d39] to-[#f45f44]/85 flex flex-col items-center justify-center text-white relative">
+                    <div className="absolute inset-3 rounded-xl border border-[#e9c8bc]/25 pointer-events-none" />
+                    <span className="font-serif text-3xl sm:text-4xl font-bold tracking-wider text-[#f5ddd3]">
+                      {(leader as { initials?: string }).initials || leader.name.slice(0, 2).toUpperCase()}
+                    </span>
+                    <span className="text-[9px] font-mono uppercase tracking-widest text-[#e9c8bc]/80 mt-1">
+                      Directiva
+                    </span>
+                  </div>
+                )}
                 <span className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-[#3d2c29]/90 backdrop-blur-xs text-[#e9c8bc] font-mono text-[9px] font-extrabold uppercase shadow-xs whitespace-nowrap">
                   Líder Élite
                 </span>

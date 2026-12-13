@@ -10,7 +10,7 @@ export const SPECIAL_OFFERS: SpecialOffer[] = [
     id: 'off-flash-1',
     entrepreneurId: 'alejandra-mendez',
     entrepreneurName: 'Alejandra Méndez',
-    businessName: 'Méndez Hair & Beauty',
+    businessName: 'Alejandrastudios',
     productName: 'Tratamiento de Hidratación Profunda Capilar & Peinado',
     image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&q=80&w=600&h=400',
     description: 'Lavado terapéutico, tratamiento intensivo de queratina o hidratación profunda con ampolla y secado/modelado profesional de regalo.',

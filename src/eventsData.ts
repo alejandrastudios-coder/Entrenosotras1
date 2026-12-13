@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { LOCAL_IMAGES } from './assets/localImages';
+
 export interface EventItem {
   id: string;
   title: string;
@@ -38,7 +40,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     status: 'completed',
     description: 'Un espacio exclusivo creado para inspirarse, aprender y consentirse. Tips de belleza, cuidado de la piel, bienestar, networking, regalos y energía femenina.',
     fullDetails: 'Celebrado el 26 de Octubre de 2025 en Pixon at Lake Nona, el encuentro "Encuentra Tu Belleza Entre Nosotras" reunió a decenas de emprendedoras y creativas en una jornada inolvidable de cuidado integral, aprendizaje y conexiones de alto valor. Revive la experiencia a través de los videos oficiales y el flyer conmemorativo.',
-    image: 'https://i.ibb.co/jqHm394/Whats-App-Image-2026-07-29-at-10-19-04-PM-1.jpg',
+    image: LOCAL_IMAGES.hairBalayage,
     imagePos: 'object-[center_20%]',
     videoUrl: 'https://player.vimeo.com/video/1214152632?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
     videoUrls: [
@@ -46,7 +48,7 @@ export const INITIAL_EVENTS: EventItem[] = [
       'https://player.vimeo.com/video/1214152631?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479'
     ],
     galleryImages: [
-      'https://i.ibb.co/jqHm394/Whats-App-Image-2026-07-29-at-10-19-04-PM-1.jpg'
+      LOCAL_IMAGES.hairBalayage
     ],
     attendeesCount: 40,
     featured: true
@@ -63,7 +65,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     status: 'completed',
     description: 'Nuestro histórico primer café de encuentro. Un espacio íntimo e inspirador donde las emprendedoras compartieron sus proyectos, experiencias y crearon lazos estratégicos.',
     fullDetails: 'El 27 de Julio de 2025 marcamos el inicio oficial de nuestra comunidad con el primer "Café Entre Nosotras". Fue una jornada llena de emoción, historias de superación, intercambio de ideas de negocio y profundo apoyo mutuo. Disfruta a continuación de las fotografías oficiales en alta resolución y las memorias en video de este gran hito inaugural.',
-    image: 'https://i.ibb.co/DfK39tLY/Flayer-cafe.jpg',
+    image: LOCAL_IMAGES.events,
     imagePos: 'object-[center_20%]',
     videoUrl: 'https://player.vimeo.com/video/1214152633?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
     videoUrls: [
@@ -71,11 +73,9 @@ export const INITIAL_EVENTS: EventItem[] = [
       'https://player.vimeo.com/video/1215324843?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479'
     ],
     galleryImages: [
-      'https://i.ibb.co/DfK39tLY/Flayer-cafe.jpg',
-      'https://i.ibb.co/hx1BCnsd/cafe-1.jpg',
-      'https://i.ibb.co/d4gszDB9/cafe-2.jpg',
-      'https://i.ibb.co/Q38s9MgX/cafe-3.jpg',
-      'https://i.ibb.co/JwBf11Qc/cafe-4.jpg'
+      LOCAL_IMAGES.events,
+      LOCAL_IMAGES.community,
+      LOCAL_IMAGES.directory
     ],
     attendeesCount: 25,
     featured: true

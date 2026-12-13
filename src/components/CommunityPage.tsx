@@ -9,6 +9,7 @@ import {
   Globe, ChevronDown, ChevronUp, ArrowLeft, MessageCircle, CheckCircle2, Award
 } from 'lucide-react';
 import AboutUsSection from './AboutUsSection';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface CommunityPageProps {
   onBackToHome?: () => void;
@@ -22,8 +23,9 @@ export default function CommunityPage({
   onOpenAddBusinessModal
 }: CommunityPageProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const { t, dict } = useLanguage();
 
-  const faqs = [
+  const faqs = (dict as any).community?.faqs || [
     {
       q: '¿Qué es la comunidad Entre Nosotras y quiénes pueden formar parte?',
       a: 'Entre Nosotras es una red colaborativa e incluyente de mujeres emprendedoras, profesionales, artesanas y empresarias en Florida y de habla hispana. Está abierta a cualquier mujer que tenga una idea de negocio, un proyecto activo o un servicio profesional y busque conectar, aprender y visibilizarse.'
@@ -37,16 +39,12 @@ export default function CommunityPage({
       a: 'Al sumarte a Entre Nosotras obtienes: visibilidad en nuestro directorio digital con enlace directo a tu WhatsApp, participación en ferias de ofertas relámpago, acceso a reuniones de networking, talleres de capacitación en finanzas y marketing, y la posibilidad de publicar artículos en nuestro blog.'
     },
     {
-      q: '¿Tienen reuniones presenciales o ferias de emprendimiento?',
-      a: 'Sí, organizamos periódicamente encuentros de networking, talleres de formación empresarial y ferias de venta presenciales en la Florida Central (Orlando, Kissimmee, Deltona, Saint Cloud). Consulta nuestro Calendario de Eventos para enterarte de las próximas fechas.'
-    },
-    {
       q: '¿Tiene algún costo pertenecer a Entre Nosotras?',
       a: 'Actualmente ofrecemos registro básico gratuito para emprendedoras locales con el objetivo de impulsar la economía colaborativa femenina. También contamos con membresías Élite opcionales para mayor destaque y publicidad prioritaria.'
     }
   ];
 
-  const benefits = [
+  const benefits = (dict as any).community?.benefits || [
     'Directorio Digital 24/7 con enlace directo a tu WhatsApp',
     'Difusión de tus ofertas relámpago y promociones especiales',
     'Participación en rondas de networking y talleres grupales',
@@ -66,15 +64,15 @@ export default function CommunityPage({
               onClick={onBackToHome}
               className="inline-flex items-center gap-1 text-[#f45f44] hover:underline font-sans font-bold cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Inicio
+              <ArrowLeft className="w-3.5 h-3.5" /> {t('nav.home')}
             </button>
           )}
           <span>/</span>
-          <span className="text-[#3d2c29] font-bold">Comunidad & Liderazgo</span>
+          <span className="text-[#3d2c29] font-bold">{t('community.breadcrumbs')}</span>
         </div>
 
         <span className="bg-[#3d2c29] text-[#e9c8bc] px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
-          Quiénes Somos
+          {t('community.whoWeAreBadge')}
         </span>
       </nav>
 
@@ -84,15 +82,15 @@ export default function CommunityPage({
         <div className="relative z-10 max-w-3xl space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase text-[#e9c8bc] bg-white/10 tracking-widest border border-white/10">
             <Users className="w-3.5 h-3.5 text-[#f45f44]" />
-            Nuestra Red
+            {t('community.ourNetwork')}
           </span>
 
           <h1 className="font-sans font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
-            Una Red de Mujeres Creadoras Impulsando la Economía Social
+            {t('community.heroTitle')}
           </h1>
 
           <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
-            En <strong>Entre Nosotras</strong> creemos en el poder de la sororidad, la capacitación constante y las alianzas estratégicas para transformar pequeños proyectos en negocios prósperos y sostenibles.
+            {t('community.heroSubtitle')}
           </p>
 
           <div className="pt-2 flex flex-wrap gap-3">
@@ -100,7 +98,7 @@ export default function CommunityPage({
               onClick={onOpenAddBusinessModal}
               className="px-6 py-3 bg-[#f45f44] hover:bg-[#ff6f55] text-white font-bold text-xs rounded-full shadow-md transition cursor-pointer"
             >
-              Sumar Mi Emprendimiento a la Red
+              {t('community.joinNetworkBtn')}
             </button>
             <a 
               href="https://wa.me/14072181294?text=¡Hola!%20Quisiera%20más%20información%20sobre%20cómo%20formar%20parte%20de%20Entre%20Nosotras."
@@ -109,7 +107,7 @@ export default function CommunityPage({
               className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-full transition flex items-center gap-2 cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              Consultar por WhatsApp
+              {t('community.inquireWhatsapp')}
             </a>
           </div>
         </div>
@@ -122,13 +120,13 @@ export default function CommunityPage({
       <section id="community-benefits-box" className="bg-[#fdfaf8] border border-[#f0e3de] rounded-3xl p-6 sm:p-10 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#f45f44] bg-[#f45f44]/10 px-3 py-1 rounded-full">
-            ¿Por qué unirte?
+            {t('community.whyJoin')}
           </span>
           <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#3d2c29]">
-            Beneficios Exclusivos para Nuestras Emprendedoras
+            {t('community.benefitsTitle')}
           </h3>
           <p className="text-xs text-gray-600 font-light">
-            Formar parte de Entre Nosotras te brinda acceso inmediato a herramientas de promoción y una red de respaldo continuo.
+            {t('community.benefitsSubtitle')}
           </p>
         </div>
 
@@ -146,10 +144,10 @@ export default function CommunityPage({
       <section id="community-faq-section" className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-100 shadow-sm space-y-6">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-            Preguntas Frecuentes
+            {t('community.faqBadge')}
           </span>
           <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#3d2c29]">
-            Todo lo que necesitas saber
+            {t('community.faqTitle')}
           </h3>
         </div>
 
@@ -194,7 +192,7 @@ export default function CommunityPage({
             className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-sans font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
-            <span>Regresar al Inicio / Portal Principal</span>
+            <span>{t('community.backToHome')}</span>
           </button>
         </div>
       )}
@@ -202,3 +200,4 @@ export default function CommunityPage({
     </div>
   );
 }
+

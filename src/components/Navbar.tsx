@@ -6,8 +6,11 @@
 import React, { useState } from 'react';
 import { 
   Home, Users, Store, Tag, Calendar, BookOpen, HeartHandshake, 
-  Mail, UserPlus, Menu, X, Sparkles 
+  Mail, UserPlus, Menu, X 
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import LanguageSelector from './LanguageSelector';
+import { LOCAL_IMAGES } from '../assets/localImages';
 
 export type ActiveTab = 'home' | 'directory' | 'community' | 'offers' | 'events' | 'blog' | 'resources' | 'contact';
 
@@ -25,6 +28,7 @@ export default function Navbar({
   onRefreshClick 
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   const handleNavClick = (tab: ActiveTab) => {
     onSelectTab(tab);
@@ -32,14 +36,14 @@ export default function Navbar({
   };
 
   const navItems = [
-    { id: 'home', label: 'Inicio', icon: Home, highlight: false },
-    { id: 'community', label: 'Comunidad', icon: Users, highlight: false },
-    { id: 'directory', label: 'Emprendimientos', icon: Store, highlight: false },
-    { id: 'offers', label: 'Ofertas', icon: Tag, highlight: false },
-    { id: 'events', label: 'Eventos', icon: Calendar, highlight: false },
-    { id: 'blog', label: 'Blog', icon: BookOpen, highlight: true },
-    { id: 'resources', label: 'Recursos', icon: HeartHandshake, highlight: false },
-    { id: 'contact', label: 'Contacto', icon: Mail, highlight: false },
+    { id: 'home', label: t('nav.home'), icon: Home, highlight: false },
+    { id: 'community', label: t('nav.community'), icon: Users, highlight: false },
+    { id: 'directory', label: t('nav.directory'), icon: Store, highlight: false },
+    { id: 'offers', label: t('nav.offers'), icon: Tag, highlight: false },
+    { id: 'events', label: t('nav.events'), icon: Calendar, highlight: false },
+    { id: 'blog', label: t('nav.blog'), icon: BookOpen, highlight: true },
+    { id: 'resources', label: t('nav.resources'), icon: HeartHandshake, highlight: false },
+    { id: 'contact', label: t('nav.contact'), icon: Mail, highlight: false },
   ];
 
   return (
@@ -52,11 +56,12 @@ export default function Navbar({
           onClick={() => { onSelectTab('home'); onRefreshClick(); setMobileMenuOpen(false); }} 
           className="flex items-center gap-3 cursor-pointer group select-none shrink-0"
         >
-          <div id="brand-logo-container" className="relative w-10 h-10 sm:w-11 sm:h-11 bg-[#332422] rounded-xl overflow-hidden shadow-md border border-[#523d39] flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shrink-0">
+          <div id="brand-logo-container" className="relative w-11 h-11 rounded-xl bg-[#faf8f6] p-1 shadow-md border border-[#e9c8bc]/40 flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shrink-0">
             <img 
-              src="https://i.ibb.co/23VcLTbq/Whats-App-Image-2026-07-29-at-9-29-35-PM.jpg" 
+              src={LOCAL_IMAGES.logo} 
               alt="Entre Nosotras Logo" 
-              className="w-full h-full object-cover" 
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain" 
             />
           </div>
 
@@ -65,7 +70,7 @@ export default function Navbar({
               ENTRE NOSOTRAS
             </h1>
             <p className="font-mono text-[9px] sm:text-[10px] tracking-wider text-[#dfbfae] uppercase">
-              Comunidad de Emprendedoras
+              {t('nav.brandSubtitle')}
             </p>
           </div>
         </div>
@@ -94,9 +99,12 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* Right CTA Button & Mobile Toggle */}
-        <div id="navbar-actions-right" className="flex items-center gap-2">
+        {/* Right CTA Button & Language Selector */}
+        <div id="navbar-actions-right" className="flex items-center gap-2.5">
           
+          {/* Minimalist Flag Language Selector (Always visible) */}
+          <LanguageSelector variant="header" />
+
           <button
             id="btn-add-business"
             onClick={onAddBusinessClick}
@@ -104,7 +112,7 @@ export default function Navbar({
             className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-full bg-[#f45f44] hover:bg-[#ff6f55] text-white shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer shrink-0"
           >
             <UserPlus className="w-3.5 h-3.5" />
-            <span>Sumar Mi Emprendimiento</span>
+            <span>{t('nav.addBusiness')}</span>
           </button>
 
           {/* Mobile Hamburger Toggle Button */}
@@ -122,7 +130,13 @@ export default function Navbar({
 
       {/* Mobile Menu Drawer Overlay */}
       {mobileMenuOpen && (
-        <div id="mobile-drawer-menu" className="xl:hidden mt-3 pt-3 border-t border-[#523d39] space-y-2 pb-2 animate-fadeIn">
+        <div id="mobile-drawer-menu" className="xl:hidden mt-3 pt-3 border-t border-[#523d39] space-y-3 pb-2 animate-fadeIn">
+          
+          {/* Mobile Language Switcher */}
+          <div className="px-1 py-1 bg-black/20 rounded-2xl p-2.5 border border-white/10">
+            <LanguageSelector variant="mobile" />
+          </div>
+
           <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -149,7 +163,7 @@ export default function Navbar({
             type="button"
             className="w-full mt-2 py-2.5 text-center text-xs font-bold rounded-xl bg-[#f45f44] text-white shadow-md flex items-center justify-center gap-2 cursor-pointer"
           >
-            <UserPlus className="w-4 h-4" /> Sumar Mi Emprendimiento por WhatsApp
+            <UserPlus className="w-4 h-4" /> {t('nav.addBusiness')}
           </button>
         </div>
       )}
@@ -157,3 +171,4 @@ export default function Navbar({
     </header>
   );
 }
+

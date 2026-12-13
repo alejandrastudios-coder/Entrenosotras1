@@ -5,12 +5,14 @@
 
 import React, { useState } from 'react';
 import { X, Send, Store, Info, MessageCircle, Sparkles } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface AddProfileModalProps {
   onClose: () => void;
 }
 
 export default function AddProfileModal({ onClose }: AddProfileModalProps) {
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [businessName, setBusinessName] = useState('');
   const [category, setCategory] = useState('');
@@ -28,7 +30,7 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
     e.preventDefault();
 
     if (!name.trim() || !businessName.trim() || !category.trim() || !phone.trim()) {
-      setFormError('Por favor completa al menos tu nombre, el nombre de tu emprendimiento, el rubro y tu teléfono.');
+      setFormError(t('addModal.requiredFieldsError'));
       return;
     }
 
@@ -78,10 +80,10 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
             </div>
             <div>
               <h3 className="font-sans font-bold text-base sm:text-lg tracking-wide text-white">
-                Sumar Mi Emprendimiento
+                {t('addModal.title')}
               </h3>
               <p className="font-mono text-[11px] text-[#e9c8bc] tracking-wider">
-                Comunidad "Entre Nosotras"
+                {t('addModal.subtitle')}
               </p>
             </div>
           </div>
@@ -106,10 +108,10 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
               <MessageCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="font-bold text-emerald-950 text-sm">
-                  Registro directo vía WhatsApp
+                  {t('addModal.submitButton')}
                 </p>
                 <p className="text-emerald-800 leading-relaxed">
-                  Completa tus datos en el siguiente formulario. Al finalizar, haz clic en el botón para enviar tu información directamente por WhatsApp al número <strong className="font-mono text-emerald-950">+1 (407) 218-1294</strong> para la revisión e incorporación de tu vitrina.
+                  {t('addModal.footerNote')} <strong className="font-mono text-emerald-950">+1 (407) 218-1294</strong>
                 </p>
               </div>
             </div>
@@ -124,20 +126,20 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
             <div className="space-y-4">
               <h4 className="text-xs font-bold text-[#3d2c29] uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-2">
                 <Sparkles className="w-4 h-4 text-[#f45f44]" />
-                Información del Emprendimiento
+                {t('addModal.sectionPersonal')}
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="input-owner-name" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    Tu Nombre Completo *
+                    {t('addModal.nameLabel')} *
                   </label>
                   <input 
                     id="input-owner-name"
                     type="text" 
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Ej. Alejandra Méndez" 
+                    placeholder={t('addModal.namePlaceholder')} 
                     className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
                     required
                   />
@@ -145,14 +147,14 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
 
                 <div>
                   <label htmlFor="input-biz-name" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    Nombre del Emprendimiento *
+                    {t('addModal.businessNameLabel')} *
                   </label>
                   <input 
                     id="input-biz-name"
                     type="text" 
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    placeholder="Ej. Alejandra Hair & Beauty" 
+                    placeholder={t('addModal.businessNamePlaceholder')} 
                     className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
                     required
                   />
@@ -162,14 +164,14 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="input-category-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    Rubro / Categoría *
+                    {t('addModal.categoryLabel')} *
                   </label>
                   <input 
                     id="input-category-text"
                     type="text" 
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    placeholder="Ej. Estilista, Barbería, Repostería, Estética..." 
+                    placeholder={t('addModal.selectCategory')} 
                     className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
                     required
                   />
@@ -177,14 +179,14 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
 
                 <div>
                   <label htmlFor="input-loc-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    Ubicación (Ciudad / Zona)
+                    {t('addModal.locationLabel')}
                   </label>
                   <input 
                     id="input-loc-text"
                     type="text" 
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Ej. Orlando, Deltona, Saint Cloud..." 
+                    placeholder={t('addModal.locationPlaceholder')} 
                     className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
                   />
                 </div>
@@ -192,28 +194,28 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
 
               <div>
                 <label htmlFor="input-desc-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                  Frase o Slogan descriptivo
+                  {t('addModal.phraseLabel')}
                 </label>
                 <input 
                   id="input-desc-text"
                   type="text" 
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Ej. Especialista en Balayage, Morena Iluminada y estilismo personalizado..." 
+                  placeholder={t('addModal.phrasePlaceholder')} 
                   className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all"
                 />
               </div>
 
               <div>
                 <label htmlFor="input-bio-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                  Historia / Detalles de tu Proyecto
+                  {t('addModal.storyLabel')}
                 </label>
                 <textarea 
                   id="input-bio-text"
                   rows={3}
                   value={fullBio}
                   onChange={(e) => setFullBio(e.target.value)}
-                  placeholder="Escribe libremente sobre tu trayectoria, tus especialidades, horarios de atención o lo que quieras destacar..." 
+                  placeholder={t('addModal.storyPlaceholder')} 
                   className="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] focus:border-transparent transition-all resize-none"
                 ></textarea>
               </div>
@@ -223,20 +225,20 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
             <div className="space-y-4 pt-2">
               <h4 className="text-xs font-bold text-[#3d2c29] uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-2">
                 <Info className="w-4 h-4 text-[#f45f44]" />
-                Datos de Contacto
+                {t('addModal.sectionContact')}
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label htmlFor="input-phone-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    Teléfono / WhatsApp *
+                    {t('addModal.phoneLabel')} *
                   </label>
                   <input 
                     id="input-phone-text"
                     type="text" 
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Ej. +1 (407) 218-1294" 
+                    placeholder={t('addModal.phonePlaceholder')} 
                     className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] transition-all"
                     required
                   />
@@ -244,28 +246,28 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
 
                 <div>
                   <label htmlFor="input-instagram-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    Instagram (@usuario)
+                    {t('addModal.instagramLabel')}
                   </label>
                   <input 
                     id="input-instagram-text"
                     type="text" 
                     value={instagram}
                     onChange={(e) => setInstagram(e.target.value)}
-                    placeholder="Ej. @mi_emprendimiento" 
+                    placeholder={t('addModal.instagramPlaceholder')} 
                     className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] transition-all"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="input-email-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                    E-mail Comercial
+                    {t('addModal.emailLabel')}
                   </label>
                   <input 
                     id="input-email-text"
                     type="email" 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Ej. contacto@ejemplo.com" 
+                    placeholder={t('addModal.emailPlaceholder')} 
                     className="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] transition-all"
                   />
                 </div>
@@ -276,23 +278,23 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
             <div className="space-y-4 pt-2 pb-4">
               <h4 className="text-xs font-bold text-[#3d2c29] uppercase tracking-wider flex items-center gap-2 border-b border-gray-100 pb-2">
                 <Store className="w-4 h-4 text-[#f45f44]" />
-                Servicios y Productos Ofrecidos
+                {t('addModal.sectionProducts')}
               </h4>
 
               <div>
                 <label htmlFor="input-products-text" className="block text-xs font-bold text-gray-700 mb-1.5 uppercase tracking-wider">
-                  Detalle de Servicios, Productos o Promociones
+                  {t('addModal.productsLabel')}
                 </label>
                 <textarea 
                   id="input-products-text"
                   rows={4}
                   value={productsDetail}
                   onChange={(e) => setProductsDetail(e.target.value)}
-                  placeholder="Escribe libremente los servicios o productos que ofreces (ej. Balayage, Morena Iluminada, Cortes, Postres, etc.), precios aproximados o cómo te gusta atender a tus clientes..." 
+                  placeholder={t('addModal.productsPlaceholder')} 
                   className="w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f45f44] transition-all resize-none"
                 ></textarea>
                 <span className="text-[11px] text-gray-500 mt-1 block">
-                  Puedes detallar todo lo que desees. Se enviará en un formato claro y organizado por WhatsApp.
+                  {t('addModal.footerNote')}
                 </span>
               </div>
             </div>
@@ -307,7 +309,7 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
               onClick={onClose}
               className="w-full sm:w-auto px-5 py-2.5 text-xs font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 transition cursor-pointer"
             >
-              Cancelar
+              {t('addModal.cancelButton')}
             </button>
 
             <button
@@ -316,7 +318,7 @@ export default function AddProfileModal({ onClose }: AddProfileModalProps) {
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 font-bold text-sm bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               <Send className="w-4 h-4" />
-              Enviar Solicitud por WhatsApp (+1 407 218-1294)
+              {t('addModal.submitButton')} (+1 407 218-1294)
             </button>
           </div>
 

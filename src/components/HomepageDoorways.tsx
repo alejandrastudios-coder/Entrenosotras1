@@ -8,6 +8,8 @@ import {
   Store, Tag, Calendar, Users, BookOpen, HeartHandshake, Phone, ArrowRight, Sparkles 
 } from 'lucide-react';
 import { ActiveTab } from './Navbar';
+import { useLanguage } from '../i18n/LanguageContext';
+import { LOCAL_IMAGES } from '../assets/localImages';
 
 interface HomepageDoorwaysProps {
   onNavigate: (tab: ActiveTab) => void;
@@ -50,104 +52,136 @@ function FastImage({ src, alt, className = '', isEager = true }: FastImageProps)
     </div>
   );
 }
-
+function DoorwayFallbackArt({ variant }: { variant: 'resources' | 'contact' }) {
+  if (variant === 'resources') {
+    return (
+      <div className="relative w-full h-full bg-gradient-to-br from-[#233d34] via-[#2c4f43] to-[#3d2c29] overflow-hidden flex items-center justify-center">
+        <svg viewBox="0 0 400 220" className="w-full h-full opacity-90" fill="none" aria-hidden="true">
+          <circle cx="330" cy="45" r="85" fill="#e9c8bc" fillOpacity="0.1" />
+          <circle cx="70" cy="180" r="105" fill="#f45f44" fillOpacity="0.14" />
+          <path d="M0 175 Q110 135 215 168 T400 140 L400 220 L0 220 Z" fill="#182b24" fillOpacity="0.45" />
+          <rect x="135" y="42" width="130" height="84" rx="18" fill="#ffffff" fillOpacity="0.08" stroke="#e9c8bc" strokeOpacity="0.28" strokeWidth="1.5" />
+          <circle cx="200" cy="84" r="24" fill="#f45f44" fillOpacity="0.24" stroke="#f45f44" strokeOpacity="0.65" strokeWidth="1.5" />
+          <path d="M200 94 C193 88 187 83 187 77 C187 73 190 70 194 70 C197 70 199 72 200 74 C201 72 203 70 206 70 C210 70 213 73 213 77 C213 83 207 88 200 94 Z" fill="#e9c8bc" />
+        </svg>
+      </div>
+    );
+  }
+  return (
+    <div className="relative w-full h-full bg-gradient-to-br from-[#2c2233] via-[#3d2c29] to-[#523d39] overflow-hidden flex items-center justify-center">
+      <svg viewBox="0 0 400 220" className="w-full h-full opacity-90" fill="none" aria-hidden="true">
+        <circle cx="320" cy="175" r="95" fill="#f45f44" fillOpacity="0.14" />
+        <circle cx="80" cy="40" r="78" fill="#e9c8bc" fillOpacity="0.12" />
+        <path d="M0 155 Q140 190 260 145 T400 165 L400 220 L0 220 Z" fill="#211614" fillOpacity="0.45" />
+        <rect x="128" y="44" width="144" height="82" rx="20" fill="#ffffff" fillOpacity="0.08" stroke="#e9c8bc" strokeOpacity="0.3" strokeWidth="1.5" />
+        <circle cx="176" cy="85" r="14" fill="#e9c8bc" fillOpacity="0.22" stroke="#e9c8bc" strokeOpacity="0.5" strokeWidth="1.2" />
+        <circle cx="224" cy="85" r="14" fill="#f45f44" fillOpacity="0.28" stroke="#f45f44" strokeOpacity="0.6" strokeWidth="1.2" />
+        <path d="M188 85 L212 85" stroke="#e9c8bc" strokeWidth="2" strokeLinecap="round" strokeDasharray="3 4" />
+      </svg>
+    </div>
+  );
+}
 export default function HomepageDoorways({ onNavigate, totalEntrepreneursCount = 10 }: HomepageDoorwaysProps) {
+  const { t } = useLanguage();
+
   const portalCards = [
     {
       id: 'directory',
       tab: 'directory' as ActiveTab,
-      badge: 'Buscador & Filtros Por Rubro',
-      title: 'Directorio de Emprendedoras',
+      badge: t('doorways.directoryBadge'),
+      title: t('doorways.directoryTitle'),
       subtitle: '',
-      description: 'Encuentra especialistas de belleza, barberías, gastronomía, modas, asesorías legales y profesionales recomendadas por la comunidad.',
-      image: 'https://i.ibb.co/VWHr1kQR/Create-image-for-website-2-K-202608032112.jpg',
+      description: t('doorways.directoryDesc'),
+      image: LOCAL_IMAGES.directory,
       imagePos: 'object-[center_20%]',
       icon: <Store className="w-5 h-5 text-[#f45f44]" />,
-      cta: 'Explorar Directorio Completo',
+      cta: t('doorways.directoryCta'),
       tagColor: 'bg-[#f45f44] text-white',
       featured: true
     },
     {
       id: 'offers',
       tab: 'offers' as ActiveTab,
-      badge: 'Descuentos & Fechas Especiales',
-      title: 'Ofertas Relámpago de la Comunidad',
-      subtitle: 'Promociones Exclusivas Directas',
-      description: 'Aprovecha precios especiales y cupones relámpago con tiempo limitado directamente negociados con nuestras emprendedoras.',
-      image: 'https://i.ibb.co/nqBL0q71/promociones.png',
+      badge: t('doorways.offersBadge'),
+      title: t('doorways.offersTitle'),
+      subtitle: t('doorways.offersSubtitle'),
+      description: t('doorways.offersDesc'),
+      image: LOCAL_IMAGES.offers,
       imagePos: 'object-[center_25%]',
       icon: <Tag className="w-5 h-5 text-amber-500" />,
-      cta: 'Ver Ofertas Relámpago',
+      cta: t('doorways.offersCta'),
       tagColor: 'bg-amber-500 text-white',
       featured: true
     },
     {
       id: 'events',
       tab: 'events' as ActiveTab,
-      badge: 'Encuentros & Ferias',
-      title: 'Calendario de Eventos & Networking',
-      subtitle: 'Presenciales y Capacitaciones Virtuales',
-      description: 'Jornadas de networking, talleres empresariales en finanzas y marketing, y ferias de venta en Orlando, Kissimmee y Deltona.',
-      image: 'https://i.ibb.co/tPJg1LwW/Generating-conference-webpage-image-2-K-202608032120.jpg',
+      badge: t('doorways.eventsBadge'),
+      title: t('doorways.eventsTitle'),
+      subtitle: t('doorways.eventsSubtitle'),
+      description: t('doorways.eventsDesc'),
+      image: LOCAL_IMAGES.events,
       imagePos: 'object-[center_25%]',
       icon: <Calendar className="w-5 h-5 text-rose-500" />,
-      cta: 'Ver Agenda de Eventos',
+      cta: t('doorways.eventsCta'),
       tagColor: 'bg-rose-600 text-white',
       featured: false
     },
     {
       id: 'community',
       tab: 'community' as ActiveTab,
-      badge: 'Nuestra Esencia',
-      title: 'La Comunidad & Quiénes Somos',
-      subtitle: 'Liderazgo, Misión y Beneficios',
-      description: 'Conoce la historia detrás de Entre Nosotras, nuestra junta directiva, valores, misión y cómo sumarte como integrante activa.',
-      image: 'https://i.ibb.co/tPFPspL3/Create-website-image-with-clothing-202608032114.jpg',
+      badge: t('doorways.communityBadge'),
+      title: t('doorways.communityTitle'),
+      subtitle: t('doorways.communitySubtitle'),
+      description: t('doorways.communityDesc'),
+      image: LOCAL_IMAGES.community,
       imagePos: 'object-[center_25%]',
       icon: <Users className="w-5 h-5 text-[#f45f44]" />,
-      cta: 'Conocer la Comunidad',
+      cta: t('doorways.communityCta'),
       tagColor: 'bg-[#3d2c29] text-[#e9c8bc]',
       featured: false
     },
     {
       id: 'blog',
       tab: 'blog' as ActiveTab,
-      badge: 'Edición Digital',
-      title: 'Blog Digital & Historias de Éxito',
-      subtitle: 'Revista Comunitarias & Consejos',
-      description: 'Artículos de estrategia, finanzas, bienestar y vivencias redactados por expertas de la red para impulsar tu crecimiento personal y laboral.',
+      badge: t('doorways.blogBadge'),
+      title: t('doorways.blogTitle'),
+      subtitle: t('doorways.blogSubtitle'),
+      description: t('doorways.blogDesc'),
       image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800&h=500',
       imagePos: 'object-[center_25%]',
       icon: <BookOpen className="w-5 h-5 text-purple-600" />,
-      cta: 'Leer el Blog Digital',
+      cta: t('doorways.blogCta'),
       tagColor: 'bg-purple-600 text-white',
       featured: false
     },
     {
       id: 'resources',
       tab: 'resources' as ActiveTab,
-      badge: 'Red de Apoyo',
-      title: 'Recursos Comunitarios & Apoyo',
-      subtitle: 'Información Útil y Redes de Ayuda',
-      description: 'Guía informativa de iglesias, centros de capacitación sin costo, donaciones y recursos verificados de apoyo a la mujer.',
-      image: 'https://i.ibb.co/XfkWN9Qq/Create-image-for-website-2-K-202608032113.jpg',
+      badge: t('doorways.resourcesBadge'),
+      title: t('doorways.resourcesTitle'),
+      subtitle: t('doorways.resourcesSubtitle'),
+      description: t('doorways.resourcesDesc'),
+      image: '',
+      visualVariant: 'resources' as const,
       imagePos: 'object-[center_25%]',
       icon: <HeartHandshake className="w-5 h-5 text-emerald-600" />,
-      cta: 'Ir a Recursos Comunitarios',
+      cta: t('doorways.resourcesCta'),
       tagColor: 'bg-emerald-700 text-white',
       featured: false
     },
     {
       id: 'contact',
       tab: 'contact' as ActiveTab,
-      badge: 'Atención Directa',
-      title: 'Contacto & Atención Personalizada',
-      subtitle: 'Comúnicante con la Directiva',
-      description: 'Canales directos de WhatsApp, correo y teléfonos de atención para resolver tus inquietudes o registrar tu negocio paso a paso.',
-      image: 'https://i.ibb.co/gbcbpk3Q/Two-women-changing-clothes-setting-202608032158.jpg',
+      badge: t('doorways.contactBadge'),
+      title: t('doorways.contactTitle'),
+      subtitle: t('doorways.contactSubtitle'),
+      description: t('doorways.contactDesc'),
+      image: '',
+      visualVariant: 'contact' as const,
       imagePos: 'object-[center_20%]',
       icon: <Phone className="w-5 h-5 text-blue-600" />,
-      cta: 'Contactar a la Directiva',
+      cta: t('doorways.contactCta'),
       tagColor: 'bg-blue-600 text-white',
       featured: false
     }
@@ -160,15 +194,16 @@ export default function HomepageDoorways({ onNavigate, totalEntrepreneursCount =
       <div className="text-center max-w-3xl mx-auto space-y-3 px-2">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-widest text-[#f45f44] bg-[#f45f44]/10 border border-[#f45f44]/20">
           <Sparkles className="w-3.5 h-3.5 text-[#f45f44]" />
-          Portal Web Interactivo
+          {t('hero.portalBadge')}
         </span>
         <h2 className="font-sans font-black text-2xl sm:text-4xl text-[#3d2c29] tracking-tight">
-          Explora las Secciones de la Comunidad
+          {t('hero.exploreTitle')}
         </h2>
         <p className="text-xs sm:text-sm text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">
-          Haz clic en cualquiera de las siguientes tarjetas para acceder directamente a la sección correspondiente con su información detallada, filtros y canales.
+          {t('hero.exploreSubtitle')}
         </p>
       </div>
+
 
       {/* Featured Main Portal Cards Grid (Top 2 Prominent) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -240,12 +275,16 @@ export default function HomepageDoorways({ onNavigate, totalEntrepreneursCount =
           >
             {/* Top Image Preview */}
             <div className="relative h-44 bg-gray-100 overflow-hidden">
-              <FastImage 
-                src={card.image} 
-                alt={card.title} 
-                isEager={true}
-                className={`w-full h-full object-cover ${card.imagePos} group-hover:scale-105 transition-transform duration-500`}
-              />
+              {card.image ? (
+                <FastImage 
+                  src={card.image} 
+                  alt={card.title} 
+                  isEager={true}
+                  className={`w-full h-full object-cover ${card.imagePos} group-hover:scale-105 transition-transform duration-500`}
+                />
+              ) : (
+                <DoorwayFallbackArt variant={(card as { visualVariant?: 'resources' | 'contact' }).visualVariant || 'resources'} />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
               
               <div className="absolute top-3 left-3">

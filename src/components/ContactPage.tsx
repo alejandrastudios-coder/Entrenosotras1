@@ -5,15 +5,17 @@
 
 import React, { useState } from 'react';
 import { 
-  Mail, Phone, MapPin, Send, MessageCircle, Instagram, Facebook, 
-  CheckCircle2, ArrowLeft, Clock, Sparkles, User
+  Mail, Send, MessageCircle, 
+  CheckCircle2, ArrowLeft, Clock, Sparkles, MapPin
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ContactPageProps {
   onBackToHome?: () => void;
 }
 
 export default function ContactPage({ onBackToHome }: ContactPageProps) {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -70,15 +72,15 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
               onClick={onBackToHome}
               className="inline-flex items-center gap-1 text-[#f45f44] hover:underline font-sans font-bold cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Inicio
+              <ArrowLeft className="w-3.5 h-3.5" /> {t('common.home')}
             </button>
           )}
           <span>/</span>
-          <span className="text-[#3d2c29] font-bold">Contacto & Atención Directa</span>
+          <span className="text-[#3d2c29] font-bold">{t('contactPage.breadcrumbs')}</span>
         </div>
 
         <span className="bg-[#3d2c29] text-[#e9c8bc] px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
-          Estamos para Ayudarte
+          {t('contactPage.directChannels')}
         </span>
       </nav>
 
@@ -86,13 +88,13 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-[#f45f44] bg-[#f45f44]/10">
           <Mail className="w-3.5 h-3.5" />
-          Canales Oficiales
+          {t('contactPage.badge')}
         </span>
         <h1 className="font-sans font-extrabold text-2xl sm:text-4xl text-[#3d2c29] tracking-tight">
-          Ponte en Contacto con la Comunidad
+          {t('contactPage.title')}
         </h1>
         <p className="text-xs sm:text-sm text-gray-600 font-light">
-          ¿Tienes dudas sobre cómo registrar tu negocio, colaborar en el blog o asistir a los próximos eventos? Escríbenos directamente.
+          {t('contactPage.subtitle')}
         </p>
       </div>
 
@@ -102,17 +104,17 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
         <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-md space-y-6">
           <div className="border-b border-gray-100 pb-4">
             <h2 className="font-sans font-bold text-lg text-[#3d2c29] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#f45f44]" /> Enviar Mensaje Directo
+              <Sparkles className="w-4 h-4 text-[#f45f44]" /> {t('contactPage.formTitle')}
             </h2>
             <p className="text-xs text-gray-500 font-light mt-1">
-              Completa los datos para iniciar conversación por WhatsApp con nuestro equipo.
+              {t('contactPage.formSubtitle')}
             </p>
           </div>
 
           {submitted ? (
             <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-6 rounded-2xl text-center space-y-3">
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-              <h3 className="font-bold text-base">¡Mensaje Enviado con Éxito!</h3>
+              <h3 className="font-bold text-base">{t('contactPage.submittedNotice')}</h3>
               <p className="text-xs">Te hemos redirigido a WhatsApp para continuar la conversación con un representante.</p>
               <button
                 onClick={() => setSubmitted(false)}
@@ -125,7 +127,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700 block">Tu Nombre *</label>
+                  <label className="text-xs font-bold text-gray-700 block">{t('contactPage.nameLabel')} *</label>
                   <input
                     type="text"
                     required
@@ -137,7 +139,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700 block">WhatsApp / Teléfono *</label>
+                  <label className="text-xs font-bold text-gray-700 block">{t('contactPage.phoneLabel')} *</label>
                   <input
                     type="tel"
                     required
@@ -151,7 +153,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700 block">Correo Electrónico</label>
+                  <label className="text-xs font-bold text-gray-700 block">{t('contactPage.emailLabel')}</label>
                   <input
                     type="email"
                     value={formData.email}
@@ -162,7 +164,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-gray-700 block">Motivo de Contacto</label>
+                  <label className="text-xs font-bold text-gray-700 block">{t('contactPage.subjectLabel')}</label>
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -178,7 +180,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-gray-700 block">Mensaje *</label>
+                <label className="text-xs font-bold text-gray-700 block">{t('contactPage.messageLabel')} *</label>
                 <textarea
                   rows={4}
                   required
@@ -194,7 +196,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
                 className="w-full py-3 bg-[#f45f44] hover:bg-[#ff6f55] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                Enviar Mensaje por WhatsApp
+                {t('contactPage.sendButton')}
               </button>
             </form>
           )}
@@ -206,7 +208,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
           <div className="bg-[#3d2c29] text-white p-6 rounded-3xl space-y-5 shadow-lg border border-[#523d39]">
             <h3 className="font-sans font-bold text-base text-white border-b border-white/10 pb-3 flex items-center gap-2">
               <MessageCircle className="w-4 h-4 text-[#f45f44]" />
-              Atención Directa por Área
+              {t('contactPage.directChannels')}
             </h3>
 
             <div className="space-y-4">
@@ -265,7 +267,7 @@ export default function ContactPage({ onBackToHome }: ContactPageProps) {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#3d2c29] hover:bg-[#523d39] text-[#e9c8bc] font-sans font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-[#f45f44]" />
-            <span>Regresar al Inicio / Portal Principal</span>
+            <span>{t('contactPage.backToHome')}</span>
           </button>
         </div>
       )}

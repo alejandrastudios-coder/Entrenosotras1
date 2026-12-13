@@ -9,12 +9,14 @@ import {
   Phone, MessageCircle, Clock, ExternalLink, ArrowLeft, CheckCircle2, Sparkles, X, PlusCircle
 } from 'lucide-react';
 import { RESOURCE_CATEGORIES, INITIAL_RESOURCES, CommunityResource } from '../resourcesData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface CommunityResourcesSectionProps {
   onBackToHome?: () => void;
 }
 
 export default function CommunityResourcesSection({ onBackToHome }: CommunityResourcesSectionProps) {
+  const { t } = useLanguage();
   const [resources] = useState<CommunityResource[]>(INITIAL_RESOURCES);
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -78,11 +80,11 @@ export default function CommunityResourcesSection({ onBackToHome }: CommunityRes
               onClick={onBackToHome}
               className="inline-flex items-center gap-1 text-[#f45f44] hover:underline font-sans font-bold cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> Inicio
+              <ArrowLeft className="w-3.5 h-3.5" /> {t('common.home')}
             </button>
           )}
           <span>/</span>
-          <span className="text-[#3d2c29] font-bold">Recursos Comunitarios & Apoyo</span>
+          <span className="text-[#3d2c29] font-bold">{t('resourcesPage.breadcrumbs')}</span>
         </div>
 
         <span className="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
@@ -97,15 +99,15 @@ export default function CommunityResourcesSection({ onBackToHome }: CommunityRes
         <div className="relative z-10 max-w-3xl space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase text-emerald-300 bg-white/10 tracking-widest border border-emerald-400/20">
             <HeartHandshake className="w-3.5 h-3.5 text-emerald-400" />
-            Centro de Ayuda y Respaldo Comunitario
+            {t('resourcesPage.badge')}
           </span>
 
           <h2 className="font-sans font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight">
-            Información Útil, Redes de Apoyo e Instituciones Aliadas
+            {t('resourcesPage.title')}
           </h2>
 
           <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed font-light">
-            Queremos que ninguna mujer ni familia camine sola. En esta guía organizada encontrarás información verificada de iglesias, instituciones gratuitas, centros de donaciones, recursos para la mujer y servicios públicos.
+            {t('resourcesPage.subtitle')}
           </p>
 
           {/* Search bar inside header */}
